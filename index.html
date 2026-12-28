@@ -49,8 +49,6 @@ body{
 .btn{border:0;border-radius:999px;padding:11px 16px;font-weight:800;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .primary{background:var(--accent);color:#261f16}
 .secondary{background:var(--card);color:var(--text);border:1px solid var(--line)}
-.softBtn{background:var(--soft);color:var(--text);border:1px solid var(--line)}
-.dangerBtn{background:#c93b3b;color:#fff}
 .field{width:100%;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-size:14px;outline:none;margin:6px 0}
 .status{color:#a87f17;font-size:12px;font-weight:700;min-height:18px}
 
@@ -73,31 +71,12 @@ body{
 .callActions{display:flex;gap:6px;flex-shrink:0}
 .callChip{height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-weight:800;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 
-/* Consent Banner for Voice/Video */
-.consentCard{
-  flex-shrink:0;background:var(--prem-bg);border:1.5px solid var(--prem-border);
-  border-radius:18px;padding:10px 12px;margin-bottom:8px;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-}
-
-/* Media Call Stage */
-.mediaStage{
-  flex-shrink:0;position:relative;border-radius:20px;overflow:hidden;
-  background:#0f1116;border:1px solid var(--line);margin-bottom:8px;
-  height:190px;display:flex;align-items:center;justify-content:center;
-}
+.consentCard{flex-shrink:0;background:var(--prem-bg);border:1.5px solid var(--prem-border);border-radius:18px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mediaStage{flex-shrink:0;position:relative;border-radius:20px;overflow:hidden;background:#0f1116;border:1px solid var(--line);margin-bottom:8px;height:190px;display:flex;align-items:center;justify-content:center}
 .mediaStage video{width:100%;height:100%;object-fit:cover;background:#0f1116}
-.localPip{
-  position:absolute;bottom:10px;left:10px;width:78px;height:108px;
-  border-radius:14px;object-fit:cover;border:2px solid var(--accent);background:#1b1d24;
-}
-.callControls{
-  position:absolute;bottom:10px;right:10px;display:flex;gap:6px;
-}
-.ctrlBtn{
-  height:34px;padding:0 10px;border-radius:999px;border:0;
-  background:rgba(20,22,28,.85);color:#fff;font-weight:800;font-size:12px;cursor:pointer;
-}
+.localPip{position:absolute;bottom:10px;left:10px;width:78px;height:108px;border-radius:14px;object-fit:cover;border:2px solid var(--accent);background:#1b1d24}
+.callControls{position:absolute;bottom:10px;right:10px;display:flex;gap:6px}
+.ctrlBtn{height:34px;padding:0 10px;border-radius:999px;border:0;background:rgba(20,22,28,.85);color:#fff;font-weight:800;font-size:12px;cursor:pointer}
 .ctrlBtn.end{background:#c93b3b}
 
 .chatlog{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:6px 2px}
@@ -118,7 +97,6 @@ body{
 .sendCircle{width:44px;height:44px;border-radius:50%;border:0;flex-shrink:0;background:var(--accent);color:#261f16;cursor:pointer;display:grid;place-items:center}
 .nextFullBtn{flex-shrink:0;width:100%;height:48px;border-radius:999px;border:0;background:var(--accent);color:#261f16;font-weight:900;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
 
-/* Bottom Nav & Sheets */
 .bottomNav{flex-shrink:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
 body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
 .bottomNav button{border:0;border-radius:999px;padding:11px 6px;background:transparent;color:var(--text);font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
@@ -165,19 +143,9 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
   </header>
 
   <main class="mainArea">
-    <!-- Setup -->
-    <section id="setup" class="card">
-      <h2 style="margin:0 0 8px">الاتصال بـ MEETORA</h2>
-      <p class="muted">أدخل رابط مشروع Supabase والمفتاح العام لتفعيل المطابقة العشوائية والصوت/الفيديو.</p>
-      <input id="supabaseUrl" class="field" placeholder="Supabase Project URL">
-      <input id="supabaseKey" class="field" placeholder="Supabase anon key">
-      <button class="btn primary" style="width:100%;margin-top:6px" onclick="connect()">اتصال</button>
-      <div id="setupStatus" class="status"></div>
-    </section>
-
-    <!-- Auth -->
-    <section id="auth" class="card hidden">
-      <h2 style="margin:0 0 8px">جارٍ بدء جلسة الضيف…</h2>
+    <!-- Anonymous Boot Loading -->
+    <section id="auth" class="card">
+      <h2 style="margin:0 0 8px">جارٍ الدخول المجهول…</h2>
       <div id="authStatus" class="status"></div>
     </section>
 
@@ -194,7 +162,7 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
             </svg>
           </div>
           <h1 class="heroTitle">MEETORA:<br>تحدّث مع شخص جديد.</h1>
-          <p class="heroSub">مطابقة عشوائية مجانية مع إمكانية الصوت والفيديو بموافقة الطرفين.</p>
+          <p class="heroSub">دخول مجهول فوري ومطابقة عشوائية مع صوت وفيديو بموافقة الطرفين.</p>
 
           <button class="startCta" onclick="enterChatMatch()">
             <span>💬</span><span>ابدأ الدردشة العشوائية</span>
@@ -230,7 +198,6 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
           </div>
         </div>
 
-        <!-- Incoming Call Consent Prompt -->
         <div class="consentCard hidden" id="incomingCallBox">
           <div>
             <strong id="incomingCallTitle">طلب مكالمة</strong>
@@ -242,7 +209,6 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
           </div>
         </div>
 
-        <!-- Active Voice/Video Stage -->
         <div class="mediaStage hidden" id="mediaStage">
           <video id="remoteVideo" autoplay playsinline></video>
           <video id="localVideo" class="localPip" autoplay playsinline muted></video>
@@ -335,12 +301,11 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
   <div class="sheetHead"><h2>🔒 Premium — قريباً</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
   <div class="premCard">
     <div style="font-weight:900;font-size:18px;margin-bottom:6px">الاشتراكات والغرف المقفلة قيد التجهيز</div>
-    <p class="muted">نحن نعمل على تجهيز بوابة دفع متوافقة مع المنطقة بالكامل. حالياً جميع الدردشات العشوائية والصوت/الفيديو بموافقة الطرفين متاحة مجاناً.</p>
+    <p class="muted">حالياً جميع الدردشات العشوائية والصوت/الفيديو بموافقة الطرفين متاحة مجاناً.</p>
   </div>
   <button class="btn primary" style="width:100%;margin-top:12px" onclick="closeAllSheets()">حسناً</button>
 </div>
 
-<!-- Continents Sheet -->
 <div class="sheet" id="continentsSheet">
   <div class="sheetGrip"></div>
   <div class="sheetHead"><h2>القارات</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
@@ -353,7 +318,6 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
   </div>
 </div>
 
-<!-- More / Interests / Rooms / Settings -->
 <div class="sheet" id="moreSheet">
   <div class="sheetGrip"></div>
   <div class="sheetHead"><h2>خيارات الدردشة</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
@@ -386,11 +350,13 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
 </div>
 
 <script>
+const SUPABASE_URL = 'https://oyamnlyhqoihqwjcoelx.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im95YW1ubHlocW9paHF3amNvZWx4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NTA0ODYsImV4cCI6MjExNDAyNjQ4Nn0.k_RUdW5QnTJ0kHXl5g0DBsieJilAMhZlBnULYFM1mJo';
+
 const $=id=>document.getElementById(id);
 let sb=null,user=null,lobbyChannel=null,matchChannel=null,matchedPeer=null,matchEnded=false,blockedPeers=new Set();
 let currentRoom=null,roomChannel=null,inviteCode='';
 
-/* WebRTC Call State (Requires Mutual Consent) */
 let pc=null,localStream=null,pendingCallMode=null,isCaller=false,muted=false,camOff=false;
 const RTC_CFG={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
 
@@ -403,7 +369,7 @@ function setTheme(dark){document.body.classList.toggle('darkMode',dark)}
 function openSheet(id){closeAllSheets();$('sheetShade').classList.add('open');$(id).classList.add('open')}
 function closeAllSheets(){$('sheetShade').classList.remove('open');['soonPremiumSheet','continentsSheet','moreSheet','interestsSheet','roomsSheet','settingsSheet'].forEach(x=>$(x).classList.remove('open'))}
 function show(id){
-  ['setup','auth','lobby','room'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+  ['auth','lobby','room'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
   const inMatch=id==='lobby' && !$('mainPage').classList.contains('hidden');
   $('appShell').classList.toggle('chatLock',inMatch || id==='room');
   $('bottomNav').classList.toggle('hidden',!(id==='lobby' && $('landingPage').classList.contains('hidden')));
@@ -419,7 +385,6 @@ function switchPage(id){
 }
 function selectRegion(label){$('landingRegionLabel').textContent=label;$('moreRegionText').textContent=label+' ‹';closeAllSheets()}
 
-/* Interests */
 const INTEREST_OPTIONS=[
   {id:'deep',icon:'🧠',label:'أحاديث عميقة'},{id:'music',icon:'🎧',label:'موسيقى'},{id:'gaming',icon:'🎮',label:'ألعاب'},
   {id:'sports',icon:'⚽',label:'رياضة'},{id:'anime',icon:'🌸',label:'أنمي'},{id:'memes',icon:'😂',label:'ميمز'}
@@ -443,7 +408,6 @@ function saveInterests(){
   closeAllSheets();
 }
 
-/* Chat + Mutual Consent Voice/Video */
 function appendSys(t){const d=document.createElement('div');d.className='sysPill';d.textContent=t;$('matchChat').append(d);$('matchChat').scrollTop=$('matchChat').scrollHeight}
 function appendMatchMsg(t,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;$('matchChat').append(d);$('matchChat').scrollTop=$('matchChat').scrollHeight}
 
@@ -456,10 +420,7 @@ async function requestCall(mode){
 async function respondToCall(accepted){
   $('incomingCallBox').classList.add('hidden');
   if(!matchChannel||!pendingCallMode)return;
-  if(!accepted){
-    await matchChannel.send({type:'broadcast',event:'call_reject',payload:{from:user.id}});
-    appendSys('رفضت طلب المكالمة.');pendingCallMode=null;return;
-  }
+  if(!accepted){await matchChannel.send({type:'broadcast',event:'call_reject',payload:{from:user.id}});appendSys('رفضت طلب المكالمة.');pendingCallMode=null;return}
   await matchChannel.send({type:'broadcast',event:'call_accept',payload:{from:user.id,mode:pendingCallMode}});
   await startWebRTC(pendingCallMode,false);
 }
@@ -467,53 +428,33 @@ async function startWebRTC(mode,caller){
   isCaller=caller;
   try{
     localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:mode==='video'});
-    $('localVideo').srcObject=localStream;
-    $('camBtn').classList.toggle('hidden',mode!=='video');
-    $('mediaStage').classList.remove('hidden');
+    $('localVideo').srcObject=localStream;$('camBtn').classList.toggle('hidden',mode!=='video');$('mediaStage').classList.remove('hidden');
     pc=new RTCPeerConnection(RTC_CFG);
     localStream.getTracks().forEach(track=>pc.addTrack(track,localStream));
     pc.ontrack=e=>{$('remoteVideo').srcObject=e.streams[0]};
     pc.onicecandidate=async e=>{if(e.candidate&&matchChannel)await matchChannel.send({type:'broadcast',event:'webrtc_ice',payload:{candidate:e.candidate}})};
-    if(caller){
-      const offer=await pc.createOffer();
-      await pc.setLocalDescription(offer);
-      await matchChannel.send({type:'broadcast',event:'webrtc_offer',payload:{sdp:offer,mode}});
-    }
-  }catch(err){
-    appendSys('تعذر الوصول للميكروفون/الكاميرا: '+err.message);
-    hangupCall(true);
-  }
+    if(caller){const offer=await pc.createOffer();await pc.setLocalDescription(offer);await matchChannel.send({type:'broadcast',event:'webrtc_offer',payload:{sdp:offer,mode}})}
+  }catch(err){appendSys('تعذر الوصول للميكروفون/الكاميرا: '+err.message);hangupCall(true)}
 }
-function toggleMute(){
-  if(!localStream)return;muted=!muted;
-  localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
-  $('muteBtn').textContent=muted?'🔇 إلغاء الكتم':'🎙️ كتم';
-}
-function toggleCam(){
-  if(!localStream)return;camOff=!camOff;
-  localStream.getVideoTracks().forEach(t=>t.enabled=!camOff);
-  $('camBtn').textContent=camOff?'📷 تشغيل':'📹 كاميرا';
-}
+function toggleMute(){if(!localStream)return;muted=!muted;localStream.getAudioTracks().forEach(t=>t.enabled=!muted);$('muteBtn').textContent=muted?'🔇 إلغاء الكتم':'🎙️ كتم'}
+function toggleCam(){if(!localStream)return;camOff=!camOff;localStream.getVideoTracks().forEach(t=>t.enabled=!camOff);$('camBtn').textContent=camOff?'📷 تشغيل':'📹 كاميرا'}
 async function hangupCall(notifyPeer){
   if(notifyPeer&&matchChannel)await matchChannel.send({type:'broadcast',event:'call_hangup',payload:{from:user.id}});
   if(pc){pc.close();pc=null}
   if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
-  $('localVideo').srcObject=null;$('remoteVideo').srcObject=null;
-  $('mediaStage').classList.add('hidden');$('incomingCallBox').classList.add('hidden');
+  $('localVideo').srcObject=null;$('remoteVideo').srcObject=null;$('mediaStage').classList.add('hidden');$('incomingCallBox').classList.add('hidden');
   pendingCallMode=null;muted=false;camOff=false;
 }
 
 function endMatch(reason){
-  hangupCall(false);
-  matchEnded=true;$('peerStatus').textContent='انتهت الدردشة ●';appendSys(reason||'انتهت الدردشة.');
+  hangupCall(false);matchEnded=true;$('peerStatus').textContent='انتهت الدردشة ●';appendSys(reason||'انتهت الدردشة.');
   $('activeComposerBar').classList.add('hidden');$('nextFullBtn').classList.remove('hidden');$('chatFeedbackRow').classList.remove('hidden');
   if(matchChannel){sb.removeChannel(matchChannel);matchChannel=null}
 }
 async function joinMatchChannel(matchId,peer){
-  hangupCall(false);
-  matchedPeer=peer;matchEnded=false;stats.chats++;updateStatsUI();
+  hangupCall(false);matchedPeer=peer;matchEnded=false;stats.chats++;updateStatsUI();
   $('peerName').textContent='غريب متصل';$('peerStatus').textContent='متصل الآن';$('matchChat').innerHTML='';
-  appendSys('تم توصيلك بشخص متصل الآن! يمكنك الدردشة أو طلب صوت/فيديو بموافقة الطرفين.');
+  appendSys('تم توصيلك بشخص متصل الآن!');
   $('activeComposerBar').classList.remove('hidden');$('nextFullBtn').classList.add('hidden');$('chatFeedbackRow').classList.add('hidden');
   if(matchChannel)await sb.removeChannel(matchChannel);
   matchChannel=sb.channel('match-'+matchId,{config:{broadcast:{self:false}}});
@@ -521,27 +462,17 @@ async function joinMatchChannel(matchId,peer){
     .on('broadcast',{event:'msg'},({payload})=>{if(!matchEnded){appendMatchMsg(payload.text,false);stats.recv++;updateStatsUI()}})
     .on('broadcast',{event:'friend_req'},()=>appendSys('الطرف الآخر أرسل لك طلب إضافة صديق.'))
     .on('broadcast',{event:'skip'},()=>endMatch('غادر الطرف الآخر الدردشة.'))
-    .on('broadcast',{event:'call_request'},({payload})=>{
-      pendingCallMode=payload.mode;
-      $('incomingCallTitle').textContent=`طلب ${payload.mode==='video'?'فيديو مرئي':'صوت'} من الطرف الآخر`;
-      $('incomingCallBox').classList.remove('hidden');
-    })
+    .on('broadcast',{event:'call_request'},({payload})=>{pendingCallMode=payload.mode;$('incomingCallTitle').textContent=`طلب ${payload.mode==='video'?'فيديو مرئي':'صوت'} من الطرف الآخر`;$('incomingCallBox').classList.remove('hidden')})
     .on('broadcast',{event:'call_reject'},()=>{pendingCallMode=null;appendSys('رفض الطرف الآخر طلب المكالمة.')})
     .on('broadcast',{event:'call_accept'},async({payload})=>{if(isCaller)await startWebRTC(payload.mode,true)})
-    .on('broadcast',{event:'webrtc_offer'},async({payload})=>{
-      if(!pc)return;
-      await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));
-      const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
-      await matchChannel.send({type:'broadcast',event:'webrtc_answer',payload:{sdp:ans}});
-    })
+    .on('broadcast',{event:'webrtc_offer'},async({payload})=>{if(!pc)return;await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await matchChannel.send({type:'broadcast',event:'webrtc_answer',payload:{sdp:ans}})})
     .on('broadcast',{event:'webrtc_answer'},async({payload})=>{if(pc)await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp))})
     .on('broadcast',{event:'webrtc_ice'},async({payload})=>{if(pc&&payload.candidate)await pc.addIceCandidate(new RTCIceCandidate(payload.candidate))})
     .on('broadcast',{event:'call_hangup'},()=>{hangupCall(false);appendSys('أنهى الطرف الآخر المكالمة.')})
     .subscribe();
 }
 async function findNextMatch(){
-  hangupCall(false);
-  if(!lobbyChannel||!user)return;
+  hangupCall(false);if(!lobbyChannel||!user)return;
   matchEnded=false;matchedPeer=null;$('peerName').textContent='جارٍ البحث عن شخص…';$('matchChat').innerHTML='';
   appendSys('يبحث النظام عن مستخدم متصل الآن…');
   $('activeComposerBar').classList.remove('hidden');$('nextFullBtn').classList.add('hidden');$('chatFeedbackRow').classList.add('hidden');
@@ -553,11 +484,7 @@ async function findNextMatch(){
   await joinMatchChannel(matchId,{user_id:target});
 }
 async function skipMatch(){if(matchChannel&&!matchEnded)await matchChannel.send({type:'broadcast',event:'skip',payload:{from:user.id}});endMatch('لقد تخطيت الدردشة.')}
-async function sendMatchMessage(){
-  if(matchEnded||!matchChannel)return;const v=$('matchMessage').value.trim();if(!v)return;
-  appendMatchMsg(v,true);$('matchMessage').value='';stats.sent++;updateStatsUI();
-  await matchChannel.send({type:'broadcast',event:'msg',payload:{text:v,from:user.id}});
-}
+async function sendMatchMessage(){if(matchEnded||!matchChannel)return;const v=$('matchMessage').value.trim();if(!v)return;appendMatchMsg(v,true);$('matchMessage').value='';stats.sent++;updateStatsUI();await matchChannel.send({type:'broadcast',event:'msg',payload:{text:v,from:user.id}})}
 async function requestMatchFriend(){if(!matchEnded&&matchChannel){appendSys('تم إرسال طلب الصداقة.');await matchChannel.send({type:'broadcast',event:'friend_req',payload:{from:user.id}})}}
 function rateChat(v){$('thumbUp').classList.toggle('active',v==='up');$('thumbDown').classList.toggle('active',v==='down')}
 
@@ -575,21 +502,15 @@ async function startPresence(){
   }).subscribe(async s=>{if(s==='SUBSCRIBED'){await lobbyChannel.track({online_at:new Date().toISOString()})}});
 }
 
-function connect(){
-  const u=$('supabaseUrl').value.trim(),k=$('supabaseKey').value.trim();
-  if(!u||!k)return $('setupStatus').textContent='أدخل الرابط والمفتاح.';
-  sb=window.supabase.createClient(u,k);localStorage.setItem('meetora_url',u);localStorage.setItem('meetora_key',k);boot();
-}
 let booting=false;
 async function boot(){
   if(booting)return;booting=true;
   try{
-    if(!sb){const u=localStorage.getItem('meetora_url'),k=localStorage.getItem('meetora_key');if(u&&k){sb=window.supabase.createClient(u,k)}}
-    if(!sb){show('setup');return}
+    sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
     show('auth');
     let {data:{session},error}=await sb.auth.getSession();if(error)throw error;
     if(!session){const r=await sb.auth.signInAnonymously();session=r.data?.session;error=r.error;if(error)throw error}
-    user=session?.user||null;if(!user)throw Error('تعذر بدء الجلسة.');
+    user=session?.user||null;if(!user)throw Error('تعذر بدء الجلسة المجهولة.');
     showLanding();await startPresence();
   }catch(e){show('auth');$('authStatus').textContent=e.message}finally{booting=false}
 }
