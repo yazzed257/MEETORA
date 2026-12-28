@@ -57,10 +57,7 @@ body{
 .heroLogo{width:72px;height:72px;border-radius:22px;background:var(--accent);border:2px solid var(--text);margin:0 auto 12px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(47,40,31,.15)}
 .heroTitle{margin:0;font-size:26px;font-weight:900;line-height:1.2}
 .heroSub{color:var(--muted);margin:8px 0 14px;font-size:14px}
-.countryBadge{
-  display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);
-  border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;margin-bottom:10px;
-}
+.countryBadge{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;margin-bottom:10px}
 .startCta{width:100%;height:52px;border-radius:999px;border:0;background:var(--accent);color:#261f16;font-size:17px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .quickFilterRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .filterPill{height:44px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-weight:800;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -78,33 +75,17 @@ body{
 .consentCard{flex-shrink:0;background:var(--prem-bg);border:1.5px solid var(--prem-border);border-radius:18px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
 /* Snap-style Voice Pill */
-.snapVoiceBar{
-  flex-shrink:0;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 12px;border-radius:999px;margin-bottom:8px;
-  background:rgba(30,33,40,.92);color:#fff;border:1px solid rgba(244,197,66,.45);
-  box-shadow:0 8px 20px rgba(0,0,0,.18);
-}
+.snapVoiceBar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:999px;margin-bottom:8px;background:rgba(30,33,40,.92);color:#fff;border:1px solid rgba(244,197,66,.45);box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .snapVoiceLeft{display:flex;align-items:center;gap:8px;min-width:0}
-.snapWave{
-  width:28px;height:28px;border-radius:50%;background:var(--accent);color:#261f16;
-  display:grid;place-items:center;font-size:14px;font-weight:900;flex-shrink:0;
-  animation:pulseRing 1.4s infinite ease-in-out;
-}
+.snapWave{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#261f16;display:grid;place-items:center;font-size:14px;font-weight:900;flex-shrink:0;animation:pulseRing 1.4s infinite ease-in-out}
 @keyframes pulseRing{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .snapVoiceText{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .snapVoiceTimer{font-size:11.5px;opacity:.8}
 
 /* Snap-style Video Card */
-.snapVideoStage{
-  flex-shrink:0;position:relative;border-radius:22px;overflow:hidden;
-  background:#17191f;border:1.5px solid var(--line);margin-bottom:8px;height:185px;
-}
+.snapVideoStage{flex-shrink:0;position:relative;border-radius:22px;overflow:hidden;background:#17191f;border:1.5px solid var(--line);margin-bottom:8px;height:185px}
 .snapVideoStage video#remoteVideo{width:100%;height:100%;object-fit:cover;display:block}
-.localPip{
-  position:absolute;top:10px;left:10px;width:72px;height:100px;
-  border-radius:16px;object-fit:cover;border:2px solid var(--accent);background:#252832;
-}
+.localPip{position:absolute;top:10px;left:10px;width:72px;height:100px;border-radius:16px;object-fit:cover;border:2px solid var(--accent);background:#252832}
 .callControls{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}
 .ctrlBtn{height:34px;padding:0 12px;border-radius:999px;border:0;background:rgba(20,22,28,.86);color:#fff;font-weight:800;font-size:12px;cursor:pointer}
 .ctrlBtn.end{background:#c93b3b}
@@ -113,6 +94,13 @@ body{
 .sysPill{align-self:center;background:var(--soft);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12.5px;text-align:center}
 .msg{max-width:78%;padding:10px 14px;border-radius:20px;background:var(--soft);color:var(--text);font-size:14px;overflow-wrap:anywhere;align-self:flex-start}
 .msg.me{background:var(--accent);color:#261f16;align-self:flex-end}
+
+/* Friend Request Card inside Chat */
+.friendCard{align-self:stretch;background:var(--prem-bg);border:1.5px solid var(--prem-border);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.friendCardTitle{font-weight:900;font-size:13.5px}
+.friendCardActions{display:flex;gap:6px;flex-wrap:wrap}
+.badgeDot{background:var(--accent);color:#261f16;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:900}
+
 .feedbackRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;flex-shrink:0}
 .thumbBtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:17px}
 .thumbBtn.active{background:var(--accent);border-color:var(--accent)}
@@ -408,6 +396,94 @@ let currentRoom=null,roomChannel=null,inviteCode='';
 let pc=null,localStream=null,pendingCallMode=null,activeCallMode=null,isCaller=false,muted=false,camOff=false,callTimerId=null,callSec=0;
 const RTC_CFG={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
 
+/* Friends & Pending Requests */
+let pendingFriendRequests=JSON.parse(localStorage.getItem('meetora_pending_friends')||'[]');
+let friendsList=JSON.parse(localStorage.getItem('meetora_friends')||'[]');
+
+function saveFriendsState(){
+  localStorage.setItem('meetora_friends',JSON.stringify(friendsList));
+  localStorage.setItem('meetora_pending_friends',JSON.stringify(pendingFriendRequests));
+  updateFriendBadge();
+  renderFriendsPage();
+}
+function updateFriendBadge(){
+  const nav=$('navFriends');
+  if(!nav)return;
+  const count=pendingFriendRequests.length;
+  nav.innerHTML=count?`👥 الأصدقاء <span class="badgeDot">${count}</span>`:'👥 الأصدقاء';
+}
+function appendFriendRequestCard(req){
+  const card=document.createElement('div');
+  card.className='friendCard';
+  card.innerHTML=`
+    <div class="friendCardTitle">📩 طلب صداقة من ${req.flag||'🌐'} ${req.nick||'غريب'}</div>
+    <div class="muted">${req.country||'متصل الآن'} — اختر إجراءك:</div>
+    <div class="friendCardActions">
+      <button class="btn primary" style="padding:7px 12px" type="button" data-act="accept">موافقة</button>
+      <button class="btn secondary" style="padding:7px 12px" type="button" data-act="hold">تعليق</button>
+      <button class="btn secondary" style="padding:7px 12px;color:#c93b3b" type="button" data-act="reject">رفض</button>
+    </div>
+  `;
+  card.querySelector('[data-act="accept"]').onclick=()=>resolveFriendRequest(req.from,'accept',card);
+  card.querySelector('[data-act="hold"]').onclick=()=>resolveFriendRequest(req.from,'hold',card);
+  card.querySelector('[data-act="reject"]').onclick=()=>resolveFriendRequest(req.from,'reject',card);
+  $('matchChat').append(card);
+  $('matchChat').scrollTop=$('matchChat').scrollHeight;
+}
+async function resolveFriendRequest(fromId,action,cardEl=null){
+  const idx=pendingFriendRequests.findIndex(r=>r.from===fromId);
+  const req=idx>=0?pendingFriendRequests[idx]:{from:fromId,nick:'غريب',flag:'🌐',country:''};
+  if(action==='accept'){
+    if(idx>=0)pendingFriendRequests.splice(idx,1);
+    if(!friendsList.some(f=>f.id===req.from)){
+      friendsList.push({id:req.from,nick:req.nick,flag:req.flag,country:req.country});
+    }
+    saveFriendsState();
+    if(cardEl)cardEl.innerHTML=`<div class="muted">✅ تمت الموافقة على إضافة ${req.nick}.</div>`;
+    if(matchChannel && !matchEnded){
+      await matchChannel.send({type:'broadcast',event:'friend_accept',payload:{from:user.id,nick:getMyNick()}});
+    }
+  }else if(action==='hold'){
+    if(idx<0)pendingFriendRequests.push({...req,heldAt:Date.now()});
+    saveFriendsState();
+    if(cardEl)cardEl.innerHTML=`<div class="muted">⏸️ تم تعليق الطلب في «طلبات الأصدقاء» للمراجعة لاحقاً.</div>`;
+  }else{
+    if(idx>=0)pendingFriendRequests.splice(idx,1);
+    saveFriendsState();
+    if(cardEl)cardEl.innerHTML=`<div class="muted">❌ تم رفض طلب الصداقة.</div>`;
+    if(matchChannel && !matchEnded){
+      await matchChannel.send({type:'broadcast',event:'friend_reject',payload:{from:user.id}});
+    }
+  }
+}
+function renderFriendsPage(){
+  const box=document.querySelector('#friendsPage .card');
+  if(!box)return;
+  let html='<h2 style="margin:0 0 10px">الأصدقاء</h2>';
+  if(pendingFriendRequests.length){
+    html+='<div style="font-weight:900;margin:8px 0 6px">طلبات معلّقة</div>';
+    html+=pendingFriendRequests.map(r=>`
+      <div class="settingRow">
+        <div><strong>${r.flag||'🌐'} ${r.nick||'غريب'}</strong><div class="muted">${r.country||'معلّق'}</div></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn primary" style="padding:6px 10px" onclick="resolveFriendRequest('${r.from}','accept')">موافقة</button>
+          <button class="btn secondary" style="padding:6px 10px" onclick="resolveFriendRequest('${r.from}','reject')">رفض</button>
+        </div>
+      </div>`).join('');
+  }
+  if(!friendsList.length){
+    html+='<div class="softBox muted">لا أصدقاء بعد.</div>';
+  }else{
+    html+='<div style="font-weight:900;margin:10px 0 6px">قائمة الأصدقاء</div>';
+    html+=friendsList.map(f=>`
+      <div class="settingRow">
+        <div><strong>${f.flag||'🌐'} ${f.nick||'غريب'}</strong><div class="muted">${f.country||''}</div></div>
+        <span class="lockTag">صديق</span>
+      </div>`).join('');
+  }
+  box.innerHTML=html;
+}
+
 /* Auto Country + Flag Detection */
 const COUNTRY_MAP={
   SA:{flag:'🇸🇦',name:'السعودية'},AE:{flag:'🇦🇪',name:'الإمارات'},KW:{flag:'🇰🇼',name:'الكويت'},
@@ -428,7 +504,7 @@ function detectCountry(){
     else if(tz.includes('Dhaka'))code='BD';
     else if(tz.includes('America/'))code='US';
   }catch{}
-  return COUNTRY_MAP[code]||{flag:'🌐',name:'عالمي'};
+  return COUNTRY_MAP[code]||{flag:'🇸🇦',name:'السعودية'};
 }
 const myCountry=detectCountry();
 $('myCountryBadge').textContent=`${myCountry.flag} ${myCountry.name}`;
@@ -466,6 +542,7 @@ function switchPage(id){
   ['mainPage','profilePage','friendsPage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
   ['navChat','navProfile','navFriends'].forEach(x=>$(x).classList.remove('active'));
   const map={mainPage:'navChat',profilePage:'navProfile',friendsPage:'navFriends'};$(map[id]).classList.add('active');
+  if(id==='friendsPage')renderFriendsPage();
   show('lobby');
 }
 function selectRegion(label){$('landingRegionLabel').textContent=label;$('moreRegionText').textContent=label+' ‹';closeAllSheets()}
@@ -542,8 +619,13 @@ async function respondToCall(accepted){
 async function startWebRTC(mode,caller){
   cleanupMedia(false);
   isCaller=caller;activeCallMode=mode;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    appendSys('المتصفح لا يدعم الوصول للكاميرا أو الميكروفون في هذا السياق.');
+    cleanupMedia(true);return;
+  }
   try{
-    localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:mode==='video'});
+    const constraints=mode==='video'?{audio:true,video:{facingMode:'user'}}:{audio:true,video:false};
+    localStream=await navigator.mediaDevices.getUserMedia(constraints);
     if(mode==='video'){
       $('snapVideoStage').classList.remove('hidden');
       $('localVideo').srcObject=localStream;
@@ -564,7 +646,12 @@ async function startWebRTC(mode,caller){
     };
     pc.onicecandidate=async e=>{if(e.candidate&&matchChannel)await matchChannel.send({type:'broadcast',event:'webrtc_ice',payload:{candidate:e.candidate}})};
     if(caller){const offer=await pc.createOffer();await pc.setLocalDescription(offer);await matchChannel.send({type:'broadcast',event:'webrtc_offer',payload:{sdp:offer,mode}})}
-  }catch(err){appendSys('تعذر الوصول للميكروفون/الكاميرا: '+err.message);cleanupMedia(true)}
+  }catch(err){
+    const msg=err?.name==='NotAllowedError'
+      ?'تم رفض إذن الكاميرا/الميكروفون من المتصفح. فعّله من إعدادات الموقع في Safari ثم أعد المحاولة.'
+      :'تعذر تشغيل المكالمة: '+(err?.message||'خطأ غير معروف');
+    appendSys(msg);cleanupMedia(true);
+  }
 }
 function toggleMute(){
   if(!localStream)return;muted=!muted;
@@ -600,7 +687,24 @@ async function joinMatchChannel(matchId,peer){
   matchChannel=sb.channel('match-'+matchId,{config:{broadcast:{self:false}}});
   matchChannel
     .on('broadcast',{event:'msg'},({payload})=>{if(!matchEnded){appendMatchMsg(payload.text,false);stats.recv++;updateStatsUI()}})
-    .on('broadcast',{event:'friend_req'},()=>appendSys('الطرف الآخر أرسل لك طلب إضافة صديق.'))
+    .on('broadcast',{event:'friend_req'},({payload})=>{
+      if(!payload || payload.from===user.id)return;
+      if(!pendingFriendRequests.some(r=>r.from===payload.from)){
+        pendingFriendRequests.push({...payload,heldAt:Date.now()});
+        saveFriendsState();
+      }
+      appendFriendRequestCard(payload);
+    })
+    .on('broadcast',{event:'friend_accept'},({payload})=>{
+      if(!payload || payload.from===user.id)return;
+      const peerId=matchedPeer?.user_id||payload.from;
+      if(peerId && !friendsList.some(f=>f.id===peerId)){
+        friendsList.push({id:peerId,nick:payload.nick||matchedPeer?.nick||'غريب',flag:matchedPeer?.flag||'🌐',country:matchedPeer?.country||''});
+        saveFriendsState();
+      }
+      appendSys(`✅ قبل ${payload.nick||'الطرف الآخر'} طلب الصداقة.`);
+    })
+    .on('broadcast',{event:'friend_reject'},()=>appendSys('❌ تم رفض طلب الصداقة.'))
     .on('broadcast',{event:'skip'},()=>endMatch('غادر الطرف الآخر الدردشة.'))
     .on('broadcast',{event:'call_request'},({payload})=>{pendingCallMode=payload.mode;$('incomingCallTitle').textContent=`طلب ${payload.mode==='video'?'فيديو مرئي':'صوت'} من ${pNick}`;$('incomingCallBox').classList.remove('hidden')})
     .on('broadcast',{event:'call_reject'},()=>{pendingCallMode=null;appendSys('رفض الطرف الآخر طلب المكالمة.')})
@@ -627,7 +731,12 @@ async function findNextMatch(){
 }
 async function skipMatch(){cleanupMedia(true);if(matchChannel&&!matchEnded)await matchChannel.send({type:'broadcast',event:'skip',payload:{from:user.id}});endMatch('لقد تخطيت الدردشة.')}
 async function sendMatchMessage(){if(matchEnded||!matchChannel)return;const v=$('matchMessage').value.trim();if(!v)return;appendMatchMsg(v,true);$('matchMessage').value='';stats.sent++;updateStatsUI();await matchChannel.send({type:'broadcast',event:'msg',payload:{text:v,from:user.id}})}
-async function requestMatchFriend(){if(!matchEnded&&matchChannel){appendSys('تم إرسال طلب الصداقة.');await matchChannel.send({type:'broadcast',event:'friend_req',payload:{from:user.id}})}}
+async function requestMatchFriend(){
+  if(matchEnded||!matchChannel||!user)return appendSys('لا يوجد طرف متصل لإرسال طلب الصداقة.');
+  const payload={from:user.id,nick:getMyNick(),flag:myCountry.flag,country:myCountry.name};
+  appendSys('تم إرسال طلب الصداقة.');
+  await matchChannel.send({type:'broadcast',event:'friend_req',payload});
+}
 function rateChat(v){$('thumbUp').classList.toggle('active',v==='up');$('thumbDown').classList.toggle('active',v==='down')}
 
 async function startPresence(){
@@ -677,7 +786,7 @@ window.addEventListener('pagehide',()=>cleanupMedia(true));
 window.addEventListener('beforeunload',()=>cleanupMedia(true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden && activeCallMode)cleanupMedia(true)});
 
-renderInterestsGrid();updateStatsUI();boot();
+renderInterestsGrid();updateStatsUI();updateFriendBadge();renderFriendsPage();boot();
 </script>
 </body>
 </html>
