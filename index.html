@@ -53,14 +53,18 @@ body{
 .status{color:#a87f17;font-size:12px;font-weight:700;min-height:18px}
 
 /* Landing */
-.heroCard{text-align:center;padding:24px 18px;margin-bottom:12px}
-.heroLogo{width:76px;height:76px;border-radius:22px;background:var(--accent);border:2px solid var(--text);margin:0 auto 14px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(47,40,31,.15)}
-.heroTitle{margin:0;font-size:28px;font-weight:900;line-height:1.2}
-.heroSub{color:var(--muted);margin:8px 0 18px;font-size:14px}
+.heroCard{text-align:center;padding:22px 18px;margin-bottom:12px}
+.heroLogo{width:72px;height:72px;border-radius:22px;background:var(--accent);border:2px solid var(--text);margin:0 auto 12px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(47,40,31,.15)}
+.heroTitle{margin:0;font-size:26px;font-weight:900;line-height:1.2}
+.heroSub{color:var(--muted);margin:8px 0 14px;font-size:14px}
+.countryBadge{
+  display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;margin-bottom:10px;
+}
 .startCta{width:100%;height:52px;border-radius:999px;border:0;background:var(--accent);color:#261f16;font-size:17px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .quickFilterRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .filterPill{height:44px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-weight:800;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
-.ageNote{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.ageNote{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.6}
 
 /* Chat */
 .chatHeaderBar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px}
@@ -72,16 +76,42 @@ body{
 .callChip{height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-weight:800;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 
 .consentCard{flex-shrink:0;background:var(--prem-bg);border:1.5px solid var(--prem-border);border-radius:18px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.mediaStage{flex-shrink:0;position:relative;border-radius:20px;overflow:hidden;background:#0f1116;border:1px solid var(--line);margin-bottom:8px;height:190px;display:flex;align-items:center;justify-content:center}
-.mediaStage video{width:100%;height:100%;object-fit:cover;background:#0f1116}
-.localPip{position:absolute;bottom:10px;left:10px;width:78px;height:108px;border-radius:14px;object-fit:cover;border:2px solid var(--accent);background:#1b1d24}
-.callControls{position:absolute;bottom:10px;right:10px;display:flex;gap:6px}
-.ctrlBtn{height:34px;padding:0 10px;border-radius:999px;border:0;background:rgba(20,22,28,.85);color:#fff;font-weight:800;font-size:12px;cursor:pointer}
+
+/* Snap-style Voice Pill */
+.snapVoiceBar{
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 12px;border-radius:999px;margin-bottom:8px;
+  background:rgba(30,33,40,.92);color:#fff;border:1px solid rgba(244,197,66,.45);
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+}
+.snapVoiceLeft{display:flex;align-items:center;gap:8px;min-width:0}
+.snapWave{
+  width:28px;height:28px;border-radius:50%;background:var(--accent);color:#261f16;
+  display:grid;place-items:center;font-size:14px;font-weight:900;flex-shrink:0;
+  animation:pulseRing 1.4s infinite ease-in-out;
+}
+@keyframes pulseRing{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.snapVoiceText{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snapVoiceTimer{font-size:11.5px;opacity:.8}
+
+/* Snap-style Video Card */
+.snapVideoStage{
+  flex-shrink:0;position:relative;border-radius:22px;overflow:hidden;
+  background:#17191f;border:1.5px solid var(--line);margin-bottom:8px;height:185px;
+}
+.snapVideoStage video#remoteVideo{width:100%;height:100%;object-fit:cover;display:block}
+.localPip{
+  position:absolute;top:10px;left:10px;width:72px;height:100px;
+  border-radius:16px;object-fit:cover;border:2px solid var(--accent);background:#252832;
+}
+.callControls{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}
+.ctrlBtn{height:34px;padding:0 12px;border-radius:999px;border:0;background:rgba(20,22,28,.86);color:#fff;font-weight:800;font-size:12px;cursor:pointer}
 .ctrlBtn.end{background:#c93b3b}
 
 .chatlog{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:6px 2px}
 .sysPill{align-self:center;background:var(--soft);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12.5px;text-align:center}
-.msg{max-width:82%;padding:10px 14px;border-radius:20px;background:var(--soft);color:var(--text);font-size:14px;overflow-wrap:anywhere;align-self:flex-start}
+.msg{max-width:78%;padding:10px 14px;border-radius:20px;background:var(--soft);color:var(--text);font-size:14px;overflow-wrap:anywhere;align-self:flex-start}
 .msg.me{background:var(--accent);color:#261f16;align-self:flex-end}
 .feedbackRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;flex-shrink:0}
 .thumbBtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:17px}
@@ -152,7 +182,7 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
     <!-- App Pages -->
     <section id="lobby" class="mainArea hidden">
 
-      <!-- Landing -->
+      <!-- Landing with Nickname + Auto Country/Flag -->
       <div id="landingPage" class="scrollPage">
         <div class="card heroCard">
           <div class="heroLogo">
@@ -163,6 +193,9 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
           </div>
           <h1 class="heroTitle">MEETORA:<br>تحدّث مع شخص جديد.</h1>
           <p class="heroSub">دخول مجهول فوري ومطابقة عشوائية مع صوت وفيديو بموافقة الطرفين.</p>
+
+          <div class="countryBadge" id="myCountryBadge">🇸🇦 السعودية</div>
+          <input id="entryNickname" class="field" maxlength="20" placeholder="اختر اسمك (اختياري — مثال: يزيد)">
 
           <button class="startCta" onclick="enterChatMatch()">
             <span>💬</span><span>ابدأ الدردشة العشوائية</span>
@@ -181,7 +214,7 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
         </div>
       </div>
 
-      <!-- Random Chat + Voice/Video -->
+      <!-- Random Chat + Snap-style Voice/Video -->
       <div id="mainPage" class="card chatCard hidden">
         <div class="chatHeaderBar">
           <div class="peerInfo">
@@ -209,7 +242,23 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
           </div>
         </div>
 
-        <div class="mediaStage hidden" id="mediaStage">
+        <!-- Snap-style Voice Pill (Audio Only) -->
+        <div class="snapVoiceBar hidden" id="snapVoiceBar">
+          <div class="snapVoiceLeft">
+            <div class="snapWave">🎙️</div>
+            <div style="min-width:0">
+              <div class="snapVoiceText" id="snapVoicePeer">مكالمة صوتية نشطة</div>
+              <div class="snapVoiceTimer" id="callTimer">00:00</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="ctrlBtn" id="voiceMuteBtn" onclick="toggleMute()">كتم</button>
+            <button class="ctrlBtn end" onclick="hangupCall(true)">إنهاء</button>
+          </div>
+        </div>
+
+        <!-- Snap-style Video Stage (Video Only) -->
+        <div class="snapVideoStage hidden" id="snapVideoStage">
           <video id="remoteVideo" autoplay playsinline></video>
           <video id="localVideo" class="localPip" autoplay playsinline muted></video>
           <div class="callControls">
@@ -295,7 +344,6 @@ body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
 
 <div class="sheetShade" id="sheetShade" onclick="closeAllSheets()"></div>
 
-<!-- Locked Premium / Coming Soon Sheet -->
 <div class="sheet" id="soonPremiumSheet">
   <div class="sheetGrip"></div>
   <div class="sheetHead"><h2>🔒 Premium — قريباً</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
@@ -357,8 +405,41 @@ const $=id=>document.getElementById(id);
 let sb=null,user=null,lobbyChannel=null,matchChannel=null,matchedPeer=null,matchEnded=false,blockedPeers=new Set();
 let currentRoom=null,roomChannel=null,inviteCode='';
 
-let pc=null,localStream=null,pendingCallMode=null,isCaller=false,muted=false,camOff=false;
+let pc=null,localStream=null,pendingCallMode=null,activeCallMode=null,isCaller=false,muted=false,camOff=false,callTimerId=null,callSec=0;
 const RTC_CFG={iceServers:[{urls:'stun:stun.l.google.com:19302'}]};
+
+/* Auto Country + Flag Detection */
+const COUNTRY_MAP={
+  SA:{flag:'🇸🇦',name:'السعودية'},AE:{flag:'🇦🇪',name:'الإمارات'},KW:{flag:'🇰🇼',name:'الكويت'},
+  QA:{flag:'🇶🇦',name:'قطر'},BH:{flag:'🇧🇭',name:'البحرين'},OM:{flag:'🇴🇲',name:'عُمان'},
+  EG:{flag:'🇪🇬',name:'مصر'},JO:{flag:'🇯🇴',name:'الأردن'},MA:{flag:'🇲🇦',name:'المغرب'},
+  GB:{flag:'🇬🇧',name:'المملكة المتحدة'},US:{flag:'🇺🇸',name:'الولايات المتحدة'},BD:{flag:'🇧🇩',name:'بنغلاديش'}
+};
+function detectCountry(){
+  let code='SA';
+  try{
+    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    if(tz.includes('Riyadh'))code='SA';
+    else if(tz.includes('Dubai'))code='AE';
+    else if(tz.includes('Kuwait'))code='KW';
+    else if(tz.includes('Qatar'))code='QA';
+    else if(tz.includes('Cairo'))code='EG';
+    else if(tz.includes('London'))code='GB';
+    else if(tz.includes('Dhaka'))code='BD';
+    else if(tz.includes('America/'))code='US';
+  }catch{}
+  return COUNTRY_MAP[code]||{flag:'🌐',name:'عالمي'};
+}
+const myCountry=detectCountry();
+$('myCountryBadge').textContent=`${myCountry.flag} ${myCountry.name}`;
+
+const savedNick=localStorage.getItem('meetora_nick')||'';
+$('entryNickname').value=savedNick;
+function getMyNick(){
+  const v=$('entryNickname').value.trim().slice(0,20);
+  if(v)localStorage.setItem('meetora_nick',v);
+  return v||'ضيف';
+}
 
 const stats=JSON.parse(localStorage.getItem('meetora_stats')||'{"chats":0,"sent":0,"recv":0}');
 function updateStatsUI(){
@@ -374,8 +455,12 @@ function show(id){
   $('appShell').classList.toggle('chatLock',inMatch || id==='room');
   $('bottomNav').classList.toggle('hidden',!(id==='lobby' && $('landingPage').classList.contains('hidden')));
 }
-function showLanding(){closeAllSheets();$('landingPage').classList.remove('hidden');['mainPage','profilePage','friendsPage'].forEach(x=>$(x).classList.add('hidden'));show('lobby')}
-function enterChatMatch(){$('landingPage').classList.add('hidden');switchPage('mainPage');findNextMatch()}
+function showLanding(){cleanupMedia(true);closeAllSheets();$('landingPage').classList.remove('hidden');['mainPage','profilePage','friendsPage'].forEach(x=>$(x).classList.add('hidden'));show('lobby')}
+function enterChatMatch(){
+  getMyNick();
+  if(lobbyChannel)lobbyChannel.track({online_at:new Date().toISOString(),nick:getMyNick(),flag:myCountry.flag,country:myCountry.name});
+  $('landingPage').classList.add('hidden');switchPage('mainPage');findNextMatch();
+}
 function switchPage(id){
   $('landingPage').classList.add('hidden');
   ['mainPage','profilePage','friendsPage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
@@ -411,6 +496,36 @@ function saveInterests(){
 function appendSys(t){const d=document.createElement('div');d.className='sysPill';d.textContent=t;$('matchChat').append(d);$('matchChat').scrollTop=$('matchChat').scrollHeight}
 function appendMatchMsg(t,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;$('matchChat').append(d);$('matchChat').scrollTop=$('matchChat').scrollHeight}
 
+function startCallTimer(){
+  clearInterval(callTimerId);callSec=0;
+  callTimerId=setInterval(()=>{
+    callSec++;
+    const m=String(Math.floor(callSec/60)).padStart(2,'0');
+    const s=String(callSec%60).padStart(2,'0');
+    $('callTimer').textContent=`${m}:${s}`;
+  },1000);
+}
+function cleanupMedia(notifyPeer=false){
+  if(notifyPeer && matchChannel && activeCallMode){
+    matchChannel.send({type:'broadcast',event:'call_hangup',payload:{from:user?.id}});
+  }
+  clearInterval(callTimerId);callTimerId=null;callSec=0;
+  if(pc){try{pc.close()}catch{} pc=null}
+  if(localStream){
+    localStream.getTracks().forEach(t=>{try{t.stop()}catch{}});
+    localStream=null;
+  }
+  const lv=$('localVideo'),rv=$('remoteVideo');
+  if(lv)lv.srcObject=null;
+  if(rv)rv.srcObject=null;
+  const ra=document.getElementById('remoteAudio');
+  if(ra){ra.srcObject=null;ra.remove()}
+  $('snapVoiceBar').classList.add('hidden');
+  $('snapVideoStage').classList.add('hidden');
+  $('incomingCallBox').classList.add('hidden');
+  activeCallMode=null;pendingCallMode=null;muted=false;camOff=false;
+}
+
 async function requestCall(mode){
   if(matchEnded||!matchChannel)return appendSys('لا يوجد طرف متصل للمكالمة.');
   pendingCallMode=mode;isCaller=true;
@@ -425,36 +540,61 @@ async function respondToCall(accepted){
   await startWebRTC(pendingCallMode,false);
 }
 async function startWebRTC(mode,caller){
-  isCaller=caller;
+  cleanupMedia(false);
+  isCaller=caller;activeCallMode=mode;
   try{
     localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:mode==='video'});
-    $('localVideo').srcObject=localStream;$('camBtn').classList.toggle('hidden',mode!=='video');$('mediaStage').classList.remove('hidden');
+    if(mode==='video'){
+      $('snapVideoStage').classList.remove('hidden');
+      $('localVideo').srcObject=localStream;
+    }else{
+      $('snapVoicePeer').textContent=`مكالمة صوتية مع ${matchedPeer?.nick||'غريب'}`;
+      $('snapVoiceBar').classList.remove('hidden');
+    }
+    startCallTimer();
     pc=new RTCPeerConnection(RTC_CFG);
     localStream.getTracks().forEach(track=>pc.addTrack(track,localStream));
-    pc.ontrack=e=>{$('remoteVideo').srcObject=e.streams[0]};
+    pc.ontrack=e=>{
+      if(activeCallMode==='video'){$('remoteVideo').srcObject=e.streams[0]}
+      else{
+        let a=document.getElementById('remoteAudio');
+        if(!a){a=document.createElement('audio');a.id='remoteAudio';a.autoplay=true;document.body.appendChild(a)}
+        a.srcObject=e.streams[0];
+      }
+    };
     pc.onicecandidate=async e=>{if(e.candidate&&matchChannel)await matchChannel.send({type:'broadcast',event:'webrtc_ice',payload:{candidate:e.candidate}})};
     if(caller){const offer=await pc.createOffer();await pc.setLocalDescription(offer);await matchChannel.send({type:'broadcast',event:'webrtc_offer',payload:{sdp:offer,mode}})}
-  }catch(err){appendSys('تعذر الوصول للميكروفون/الكاميرا: '+err.message);hangupCall(true)}
+  }catch(err){appendSys('تعذر الوصول للميكروفون/الكاميرا: '+err.message);cleanupMedia(true)}
 }
-function toggleMute(){if(!localStream)return;muted=!muted;localStream.getAudioTracks().forEach(t=>t.enabled=!muted);$('muteBtn').textContent=muted?'🔇 إلغاء الكتم':'🎙️ كتم'}
-function toggleCam(){if(!localStream)return;camOff=!camOff;localStream.getVideoTracks().forEach(t=>t.enabled=!camOff);$('camBtn').textContent=camOff?'📷 تشغيل':'📹 كاميرا'}
-async function hangupCall(notifyPeer){
-  if(notifyPeer&&matchChannel)await matchChannel.send({type:'broadcast',event:'call_hangup',payload:{from:user.id}});
-  if(pc){pc.close();pc=null}
-  if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
-  $('localVideo').srcObject=null;$('remoteVideo').srcObject=null;$('mediaStage').classList.add('hidden');$('incomingCallBox').classList.add('hidden');
-  pendingCallMode=null;muted=false;camOff=false;
+function toggleMute(){
+  if(!localStream)return;muted=!muted;
+  localStream.getAudioTracks().forEach(t=>t.enabled=!muted);
+  $('muteBtn').textContent=muted?'🔇 إلغاء':'🎙️ كتم';
+  $('voiceMuteBtn').textContent=muted?'إلغاء':'كتم';
 }
+function toggleCam(){
+  if(!localStream)return;camOff=!camOff;
+  localStream.getVideoTracks().forEach(t=>t.enabled=!camOff);
+  $('camBtn').textContent=camOff?'📷 تشغيل':'📹 كاميرا';
+}
+function hangupCall(notifyPeer){cleanupMedia(notifyPeer)}
 
 function endMatch(reason){
-  hangupCall(false);matchEnded=true;$('peerStatus').textContent='انتهت الدردشة ●';appendSys(reason||'انتهت الدردشة.');
+  cleanupMedia(false);matchEnded=true;$('peerStatus').textContent='انتهت الدردشة ●';appendSys(reason||'انتهت الدردشة.');
   $('activeComposerBar').classList.add('hidden');$('nextFullBtn').classList.remove('hidden');$('chatFeedbackRow').classList.remove('hidden');
   if(matchChannel){sb.removeChannel(matchChannel);matchChannel=null}
 }
 async function joinMatchChannel(matchId,peer){
-  hangupCall(false);matchedPeer=peer;matchEnded=false;stats.chats++;updateStatsUI();
-  $('peerName').textContent='غريب متصل';$('peerStatus').textContent='متصل الآن';$('matchChat').innerHTML='';
-  appendSys('تم توصيلك بشخص متصل الآن!');
+  cleanupMedia(false);
+  matchedPeer=peer||{};matchEnded=false;stats.chats++;updateStatsUI();
+  const pNick=matchedPeer.nick||'غريب';
+  const pFlag=matchedPeer.flag||'🌐';
+  const pCountry=matchedPeer.country||'متصل الآن';
+  $('peerFlag').textContent=pFlag;
+  $('peerName').textContent=pNick;
+  $('peerStatus').textContent=pCountry;
+  $('matchChat').innerHTML='';
+  appendSys(`تم توصيلك بـ ${pFlag} ${pNick}!`);
   $('activeComposerBar').classList.remove('hidden');$('nextFullBtn').classList.add('hidden');$('chatFeedbackRow').classList.add('hidden');
   if(matchChannel)await sb.removeChannel(matchChannel);
   matchChannel=sb.channel('match-'+matchId,{config:{broadcast:{self:false}}});
@@ -462,28 +602,30 @@ async function joinMatchChannel(matchId,peer){
     .on('broadcast',{event:'msg'},({payload})=>{if(!matchEnded){appendMatchMsg(payload.text,false);stats.recv++;updateStatsUI()}})
     .on('broadcast',{event:'friend_req'},()=>appendSys('الطرف الآخر أرسل لك طلب إضافة صديق.'))
     .on('broadcast',{event:'skip'},()=>endMatch('غادر الطرف الآخر الدردشة.'))
-    .on('broadcast',{event:'call_request'},({payload})=>{pendingCallMode=payload.mode;$('incomingCallTitle').textContent=`طلب ${payload.mode==='video'?'فيديو مرئي':'صوت'} من الطرف الآخر`;$('incomingCallBox').classList.remove('hidden')})
+    .on('broadcast',{event:'call_request'},({payload})=>{pendingCallMode=payload.mode;$('incomingCallTitle').textContent=`طلب ${payload.mode==='video'?'فيديو مرئي':'صوت'} من ${pNick}`;$('incomingCallBox').classList.remove('hidden')})
     .on('broadcast',{event:'call_reject'},()=>{pendingCallMode=null;appendSys('رفض الطرف الآخر طلب المكالمة.')})
     .on('broadcast',{event:'call_accept'},async({payload})=>{if(isCaller)await startWebRTC(payload.mode,true)})
     .on('broadcast',{event:'webrtc_offer'},async({payload})=>{if(!pc)return;await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await matchChannel.send({type:'broadcast',event:'webrtc_answer',payload:{sdp:ans}})})
     .on('broadcast',{event:'webrtc_answer'},async({payload})=>{if(pc)await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp))})
     .on('broadcast',{event:'webrtc_ice'},async({payload})=>{if(pc&&payload.candidate)await pc.addIceCandidate(new RTCIceCandidate(payload.candidate))})
-    .on('broadcast',{event:'call_hangup'},()=>{hangupCall(false);appendSys('أنهى الطرف الآخر المكالمة.')})
+    .on('broadcast',{event:'call_hangup'},()=>{cleanupMedia(false);appendSys('أنهى الطرف الآخر المكالمة.')})
     .subscribe();
 }
 async function findNextMatch(){
-  hangupCall(false);if(!lobbyChannel||!user)return;
-  matchEnded=false;matchedPeer=null;$('peerName').textContent='جارٍ البحث عن شخص…';$('matchChat').innerHTML='';
+  cleanupMedia(true);if(!lobbyChannel||!user)return;
+  matchEnded=false;matchedPeer=null;$('peerFlag').textContent='🔎';$('peerName').textContent='جارٍ البحث عن شخص…';$('matchChat').innerHTML='';
   appendSys('يبحث النظام عن مستخدم متصل الآن…');
   $('activeComposerBar').classList.remove('hidden');$('nextFullBtn').classList.add('hidden');$('chatFeedbackRow').classList.add('hidden');
-  const ids=Object.keys(lobbyChannel.presenceState()).filter(id=>id!==user.id && !blockedPeers.has(id));
+  const state=lobbyChannel.presenceState();
+  const ids=Object.keys(state).filter(id=>id!==user.id && !blockedPeers.has(id));
   if(!ids.length){appendSys('لا يوجد مستخدمون آخرون متصلون الآن.');return}
   const target=ids[Math.floor(Math.random()*ids.length)];
+  const meta=(state[target]?.[0])||{};
   const matchId=[user.id,target].sort().join('_')+'_'+Date.now();
-  await lobbyChannel.send({type:'broadcast',event:'invite',payload:{to:target,from:user.id,matchId}});
-  await joinMatchChannel(matchId,{user_id:target});
+  await lobbyChannel.send({type:'broadcast',event:'invite',payload:{to:target,from:user.id,matchId,nick:getMyNick(),flag:myCountry.flag,country:myCountry.name}});
+  await joinMatchChannel(matchId,{user_id:target,nick:meta.nick,flag:meta.flag,country:meta.country});
 }
-async function skipMatch(){if(matchChannel&&!matchEnded)await matchChannel.send({type:'broadcast',event:'skip',payload:{from:user.id}});endMatch('لقد تخطيت الدردشة.')}
+async function skipMatch(){cleanupMedia(true);if(matchChannel&&!matchEnded)await matchChannel.send({type:'broadcast',event:'skip',payload:{from:user.id}});endMatch('لقد تخطيت الدردشة.')}
 async function sendMatchMessage(){if(matchEnded||!matchChannel)return;const v=$('matchMessage').value.trim();if(!v)return;appendMatchMsg(v,true);$('matchMessage').value='';stats.sent++;updateStatsUI();await matchChannel.send({type:'broadcast',event:'msg',payload:{text:v,from:user.id}})}
 async function requestMatchFriend(){if(!matchEnded&&matchChannel){appendSys('تم إرسال طلب الصداقة.');await matchChannel.send({type:'broadcast',event:'friend_req',payload:{from:user.id}})}}
 function rateChat(v){$('thumbUp').classList.toggle('active',v==='up');$('thumbDown').classList.toggle('active',v==='down')}
@@ -497,9 +639,13 @@ async function startPresence(){
   }).on('broadcast',{event:'invite'},async({payload})=>{
     if(payload.to===user.id && !blockedPeers.has(payload.from)){
       $('landingPage').classList.add('hidden');switchPage('mainPage');
-      await joinMatchChannel(payload.matchId,{user_id:payload.from});
+      await joinMatchChannel(payload.matchId,{user_id:payload.from,nick:payload.nick,flag:payload.flag,country:payload.country});
     }
-  }).subscribe(async s=>{if(s==='SUBSCRIBED'){await lobbyChannel.track({online_at:new Date().toISOString()})}});
+  }).subscribe(async s=>{
+    if(s==='SUBSCRIBED'){
+      await lobbyChannel.track({online_at:new Date().toISOString(),nick:getMyNick(),flag:myCountry.flag,country:myCountry.name});
+    }
+  });
 }
 
 let booting=false;
@@ -514,18 +660,22 @@ async function boot(){
     showLanding();await startPresence();
   }catch(e){show('auth');$('authStatus').textContent=e.message}finally{booting=false}
 }
-function nick(){return $('nickname').value.trim()||'ضيف'}
+function nick(){return $('nickname').value.trim()||getMyNick()}
 async function createRoom(){const {data,error}=await sb.rpc('meetora_create_room',{p_nickname:nick()});if(error)return alert(error.message);const r=Array.isArray(data)?data[0]:data;closeAllSheets();await openRoom(r.room_id,r.room_code)}
 async function joinRoom(){const c=$('roomcode').value.trim().toUpperCase();const {data,error}=await sb.rpc('meetora_join_room',{p_code:c,p_nickname:nick()});if(error)return alert(error.message);const r=Array.isArray(data)?data[0]:data;closeAllSheets();await openRoom(r.room_id,r.room_code)}
 async function openRoom(id,code){
-  currentRoom=id;inviteCode=code;$('roomInfo').textContent=code;show('room');$('chatlog').innerHTML='';
+  cleanupMedia(true);currentRoom=id;inviteCode=code;$('roomInfo').textContent=code;show('room');$('chatlog').innerHTML='';
   if(roomChannel)await sb.removeChannel(roomChannel);
   const {data}=await sb.from('meetora_messages').select('id,nickname,body,created_at').eq('room_id',id).order('created_at',{ascending:true}).limit(100);
   (data||[]).forEach(m=>{const d=document.createElement('div');d.className='msg'+((m.nickname||'')===nick()?' me':'');d.textContent=(m.nickname?m.nickname+': ':'')+m.body;$('chatlog').append(d)});
   roomChannel=sb.channel('meetora-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'meetora_messages',filter:'room_id=eq.'+id},p=>{const d=document.createElement('div');d.className='msg'+((p.new.nickname||'')===nick()?' me':'');d.textContent=(p.new.nickname?p.new.nickname+': ':'')+p.new.body;$('chatlog').append(d)}).subscribe();
 }
 async function sendMessage(){const body=$('message').value.trim();if(!body||!currentRoom)return;await sb.from('meetora_messages').insert({room_id:currentRoom,nickname:nick(),body});$('message').value=''}
-async function leaveRoom(){if(roomChannel)await sb.removeChannel(roomChannel);roomChannel=null;currentRoom=null;showLanding()}
+async function leaveRoom(){cleanupMedia(true);if(roomChannel)await sb.removeChannel(roomChannel);roomChannel=null;currentRoom=null;showLanding()}
+
+window.addEventListener('pagehide',()=>cleanupMedia(true));
+window.addEventListener('beforeunload',()=>cleanupMedia(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden && activeCallMode)cleanupMedia(true)});
 
 renderInterestsGrid();updateStatsUI();boot();
 </script>
