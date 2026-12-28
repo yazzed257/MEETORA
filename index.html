@@ -839,13 +839,33 @@ function show(id){
   $('bottomNav').classList.toggle('hidden',!(id==='lobby' && $('landingPage').classList.contains('hidden')));
 }
 function showLanding(){clearTimeout(retryMatchTimer);cleanupMedia(true);closeAllSheets();$('landingPage').classList.remove('hidden');['mainPage','profilePage','friendsPage'].forEach(x=>$(x).classList.add('hidden'));show('lobby');initTurnstile()}
-function enterChatMatch(){
+async function enterChatMatch(){
+  const s=$('turnstileStatus');
   if(TURNSTILE_SITE_KEY && !turnstileToken){
-    const s=$('turnstileStatus');
     if(s)s.textContent='أكمل التحقق الأمني أولاً.';
     initTurnstile();
     return;
   }
+
+  if(TURNSTILE_SITE_KEY && sb){
+    if(s)s.textContent='جارٍ التحقق من الجلسة…';
+    try{
+      const {data,error}=await sb.functions.invoke('verify-turnstile',{
+        body:{token:turnstileToken}
+      });
+      if(error || !data?.ok){
+        if(s)s.textContent='فشل التحقق الأمني، أعد المحاولة.';
+        resetTurnstile();
+        return;
+      }
+    }catch{
+      if(s)s.textContent='تعذر الاتصال بخادم التحقق.';
+      resetTurnstile();
+      return;
+    }
+  }
+
+  if(s)s.textContent='';
   getMyNick();
   if(lobbyChannel)lobbyChannel.track({online_at:new Date().toISOString(),nick:getMyNick(),flag:myCountry.flag,country:myCountry.name});
   $('landingPage').classList.add('hidden');switchPage('mainPage');
@@ -1039,8 +1059,8 @@ async function joinMatchChannel(matchId,peer,isIncomingInvite=false){
       appendSys(`✅ قبل ${payload.nick||'الطرف الآخر'} طلب الصداقة.`);
     })
     .on('broadcast',{event:'friend_reject'},({payload})=>{if(payload?.from!==user.id)appendSys('❌ تم رفض طلب الصداقة.')})
-    .on('broadcast',{event:'skip'},({payload})=>{if(payload?.from!==user?.id)endMatch('غادر الطرف الآخر الدردشة.')})
-    .on('broadcast',{event:'call_request'},({payload})=>{if(payload?.from!==user?.id){pendingCallMode=payload.mode;$('incomingCallTitle').textContent=`طلب ${payload.mode==='video'?'فيديو مرئي':'صوت'} من ${pNick}`;$('incomingCallBox').classList.remove('hidden')}})
+    .on('broadcast',{event:'skip'},({payload})=>{if(payload?.from!==user.id)endMatch('غادر الطرف الآخر الدردشة.')})
+    .on('broadcast',{event:'call_request'},({payload})=>{if(payload?.from!==user.id){pendingCallMode=payload.mode;$('incomingCallTitle').textContent=`طلب ${payload.mode==='video'?'فيديو مرئي':'صوت'} من ${pNick}`;$('incomingCallBox').classList.remove('hidden')}})
     .on('broadcast',{event:'call_reject'},()=>{pendingCallMode=null;appendSys('رفض الطرف الآخر طلب المكالمة.')})
     .on('broadcast',{event:'call_accept'},async({payload})=>{if(isCaller)await startWebRTC(payload.mode,true)})
     .on('broadcast',{event:'webrtc_offer'},async({payload})=>{
