@@ -7,7 +7,41 @@
 <style>
 :root{color-scheme:dark;--bg:#080d1b;--panel:#121c32;--line:#2a3b5e;--muted:#a7b4ce;--blue:#7895ff;--cyan:#61dce8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0,#1a2a50,transparent 38%),var(--bg);color:#f5f7ff;font:15px/1.5 Inter,system-ui,Arial}.wrap{max-width:980px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:55px;flex-wrap:nowrap}.top>.row{align-items:center;flex-wrap:nowrap;min-width:0}.top .tag{white-space:nowrap}@media(max-width:700px){.top{margin-bottom:38px}.top>.row{gap:6px}.top .tag{display:none}.brand{font-size:23px}.top .btn{margin:0;padding:10px 13px}}.brand{font-size:25px;font-weight:900;letter-spacing:2px}.brand span{color:var(--cyan)}.tag{border:1px solid var(--line);padding:7px 12px;border-radius:99px;color:var(--muted);font-size:12px}.hero{text-align:center;margin:0 auto 35px;max-width:680px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,7vw,64px);line-height:1.06;margin:13px 0}.grad{background:linear-gradient(90deg,#fff,#8db4ff,#6ae2e5);color:transparent;background-clip:text}.hero p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:linear-gradient(145deg,#172440,#101a30);border:1px solid var(--line);border-radius:20px;padding:22px}.card h2{margin:0 0 6px}.muted{font-size:13px}.field{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#091327;color:white;margin:8px 0;outline:none}.field:focus{border-color:var(--blue)}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;margin:5px 5px 0 0}.primary{background:linear-gradient(100deg,#7895ff,#61dce8);color:#071326}.secondary{background:#1c2d4d;color:#f5f7ff;border:1px solid #344b75}.btn:disabled{opacity:.45;cursor:not-allowed}.notice{padding:12px 14px;background:#102a2c;border:1px solid #22595b;border-radius:13px;color:#c3f1ed;font-size:13px;margin-top:16px}.hidden{display:none!important}.roomhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.chatlog{height:340px;overflow:auto;background:#091327;border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0}.msg{background:#1a2b4b;border-radius:12px;padding:8px 11px;margin:7px 0;max-width:90%;overflow-wrap:anywhere}.msg b{color:var(--cyan);font-size:12px;display:block}.chatrow{display:flex;gap:8px}.chatrow .field{flex:1;min-width:0}.status{color:var(--cyan);font-size:12px;min-height:20px}.foot{text-align:center;color:#71809f;font-size:12px;margin:28px 0}.row{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:700px){.wrap{padding:17px}.top{margin-bottom:38px}.grid{grid-template-columns:1fr}.card{padding:18px}.chatlog{height:48vh}}
-.top{margin-bottom:22px}.top .row{align-items:center}.quickPanel{margin:0 0 16px}.quickPanel .field{margin:6px 0}.quickPanel .btn{margin-top:5px}.modalClose{float:left}\n</style>
+.top{margin-bottom:22px}.top .row{align-items:center}.quickPanel{margin:0 0 16px}.quickPanel .field{margin:6px 0}.quickPanel .btn{margin-top:5px}.modalClose{float:left}\n
+/* MEETORA warm mobile app redesign */
+:root{color-scheme:light;--bg:#fbf6e8;--panel:#fffdf8;--line:#e8dfcc;--muted:#897b68;--blue:#f0c85a;--cyan:#c7a34b}
+body{background-color:var(--bg);background-image:radial-gradient(#e9dfca 1.5px,transparent 1.5px);background-size:22px 22px;color:#392f25;font-family:system-ui,-apple-system,"Segoe UI",Arial}
+.wrap{max-width:900px;padding:18px 18px 112px}
+.top{margin:12px 0 20px;position:sticky;top:0;z-index:10;background:rgba(251,246,232,.94);backdrop-filter:blur(12px);padding:8px 0}
+.brand{color:#392f25;letter-spacing:0;font-size:25px}.brand span{color:#c49a36}
+.tag{border:0;background:#f2ead9;color:#88765e}
+.card{background:#fffdf9;border:1px solid #eee5d4;border-radius:28px;box-shadow:0 5px 18px rgba(92,72,38,.05);color:#392f25}
+.card h2{font-size:24px}.muted{color:#887a67}
+.field{background:#f6f0e4;color:#392f25;border:1px solid #e5dccb;border-radius:18px;padding:16px}
+.field:focus{border-color:#e9bd4c}
+.btn{border-radius:999px;padding:13px 20px;color:#392f25}
+.primary{background:#f0c85a;color:#392f25}.secondary{background:#fffdf8;color:#392f25;border:1px solid #e4dac8}
+.notice{background:#eaf4ef;border:1px solid #b7d8cc;color:#42665c;border-radius:20px}
+.chatlog{background:#fffdf9;border:1px solid #eee5d4;border-radius:22px}
+.msg{background:#f4eee2;color:#392f25;border-radius:22px;padding:12px 15px}.msg b{color:#9b7a35}
+.hero{margin:12px auto 24px}.eyebrow{color:#a78536}.grad{background:linear-gradient(90deg,#a78536,#d7b44f);color:transparent;background-clip:text}
+.foot{color:#a99a82}
+.bottomNav{position:fixed;z-index:20;bottom:12px;left:50%;transform:translateX(-50%);width:min(860px,calc(100% - 28px));display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px;background:rgba(255,253,248,.96);border:1px solid #e8dfcf;border-radius:999px;box-shadow:0 8px 30px rgba(67,50,25,.12);backdrop-filter:blur(12px)}
+.bottomNav button{margin:0;background:transparent;border:0;border-radius:999px;padding:12px 5px;font-size:14px}
+.bottomNav button.active{background:#f0c85a}
+.pagePanel{min-height:55vh}
+.sheetShade{position:fixed;inset:0;background:#20190f66;z-index:40;display:none}
+.sheetShade.open{display:block}
+.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:#fffdf8;border-radius:30px 30px 0 0;padding:22px max(22px,calc((100vw - 820px)/2));transform:translateY(110%);transition:transform .25s ease;color:#392f25}
+.sheet.open{transform:translateY(0)}
+.sheetGrip{width:64px;height:6px;border-radius:9px;background:#e6dcc8;margin:0 auto 18px}
+.settingRow,.statRow{background:#f5efe3;border-radius:20px;padding:16px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.statGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.statBox{background:#f5efe3;border-radius:20px;padding:16px;text-align:center}
+@media(max-width:700px){.wrap{padding:12px 12px 108px}.top{margin:0 0 15px}.top .btn{padding:9px 12px;font-size:12px}.card{padding:18px}.bottomNav button{font-size:12px}.statGrid{gap:5px}.statBox{padding:12px 5px}}
+body.darkMode{color-scheme:dark;background:#0b1020;background-image:radial-gradient(#27324a 1.5px,transparent 1.5px);color:#f5f2e9}
+body.darkMode .top{background:rgba(11,16,32,.94)}body.darkMode .brand{color:#f5f2e9}body.darkMode .card,body.darkMode .sheet{background:#151f35;color:#f5f2e9;border-color:#2d3c59}body.darkMode .field,body.darkMode .msg,body.darkMode .settingRow,body.darkMode .statBox{background:#0d172b;color:#f5f2e9;border-color:#2d3c59}body.darkMode .bottomNav{background:#151f35;border-color:#2d3c59}body.darkMode .bottomNav button{color:#f5f2e9}body.darkMode .bottomNav button.active{background:#d9b44d;color:#241d10}
+
+</style>
 </head>
 <body><main class="wrap">
 <header class="top"><div class="row"><div class="brand">MEET<span>ORA</span></div><div class="row hidden" id="roomQuickActions"><button class="btn secondary" onclick="toggleRoomPanel('createPanel')" data-i18n="createShort">إنشاء غرفة</button><button class="btn secondary" onclick="toggleRoomPanel('joinPanel')" data-i18n="joinShort">دخول غرفة</button></div></div><div class="row"><button class="btn secondary" id="langToggle" onclick="toggleLanguage()">العربية</button><div class="tag" data-i18n="tag">PRIVATE ROOMS · INVITE ONLY</div></div></header>
@@ -20,7 +54,7 @@
 <section id="auth" class="card hidden">
 <h2 data-i18n="guestTitle">Starting a guest session…</h2><p class="muted" data-i18n="guestHelp">MEETORA creates a temporary guest identity automatically. No email or password needed.</p><div id="authStatus" class="status"></div>
 </section>
-<section id="lobby" class="hidden">
+<section id="lobby" class="hidden"><div id="mainPage">
 <div class="card quickPanel hidden" id="createPanel"><button class="btn secondary modalClose" onclick="toggleRoomPanel('createPanel')">×</button><h2 data-i18n="createTitle">إنشاء غرفة</h2><p class="muted" data-i18n="createHelp">سيتم إنشاء رمز دعوة خاص بك.</p><input id="nickname" class="field" maxlength="24" placeholder="اسم العرض" data-i18n-placeholder="nickname"><button class="btn primary" onclick="createRoom()" data-i18n="createBtn">إنشاء غرفة خاصة</button></div>
 <div class="card quickPanel hidden" id="joinPanel"><button class="btn secondary modalClose" onclick="toggleRoomPanel('joinPanel')">×</button><h2 data-i18n="joinTitle">دخول غرفة</h2><p class="muted" data-i18n="joinHelp">أدخل رمز الدعوة.</p><input id="roomcode" class="field" maxlength="8" placeholder="رمز الدعوة" data-i18n-placeholder="inviteCode"><button class="btn primary" onclick="joinRoom()" data-i18n="joinBtn">دخول الغرفة</button></div>
 <div class="hero"><div class="eyebrow" data-i18n="eyebrow">MEET · CONNECT · DISCOVER</div><h1><span data-i18n="headline1">Good conversations</span><br><span class="grad" data-i18n="headline2">start with a hello.</span></h1><p data-i18n="intro">Create a private room and invite people you already know. There is no public random matching.</p></div>
@@ -32,13 +66,36 @@
 <div id="demoChatWrap" class="hidden"><div class="chatlog" id="demoChat" style="height:220px"></div><div class="chatrow"><input id="demoMessage" class="field" maxlength="300" placeholder="Write a demo message…" data-i18n-placeholder="demoMessage" onkeydown="if(event.key==='Enter')demoSend()"><button class="btn primary" onclick="demoSend()" data-i18n="send">Send</button></div></div>
 <div class="muted" id="demoFriendStatus"></div></div>
 <div class="notice" data-i18n="safety">Safety first: only invite people you know. Do not share your school, address, phone number, passwords, or private photos. You can leave a room at any time.</div>
-</section>
+</div></section>
 <section id="room" class="hidden">
 <div class="roomhead"><div><div class="brand">MEET<span>ORA</span></div><div class="muted" id="roomInfo"></div></div><div class="row"><button class="btn secondary" onclick="copyCode()" data-i18n="copy">Copy invite code</button><button class="btn secondary" onclick="leaveRoom()" data-i18n="leave">Leave</button></div></div>
 <div class="card" style="margin-top:16px"><h2 data-i18n="friendsTitle">Friends in this room</h2><p class="muted" data-i18n="friendsHelp">Send a request to someone sharing this private room. Both people must agree.</p><div class="row"><select id="friendTarget" class="field" style="flex:1;min-width:180px"><option value="">Choose a room member</option></select><button class="btn secondary" id="friendSendBtn" onclick="sendFriendRequest()" data-i18n="addFriend">Add friend</button><button class="btn secondary" onclick="loadFriendPanel()" data-i18n="refreshFriends">Refresh</button></div><div id="friendStatus" class="status"></div><div id="friendRequests" class="muted"></div></div>
 <div class="card" style="margin-top:16px"><h2 data-i18n="chat">Room chat</h2><div class="status" id="roomStatus"></div><div id="chatlog" class="chatlog"></div><div class="chatrow"><input id="message" class="field" maxlength="1000" placeholder="Write a message…" data-i18n-placeholder="message" onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn primary" onclick="sendMessage()" data-i18n="send">Send</button></div></div>
 <div class="notice" data-i18n="mediaNotice">Voice and video are not enabled in this build. They need a WebRTC signaling flow and additional abuse/privacy controls before launch.</div>
 </section>
+
+<section id="profilePage" class="card pagePanel hidden">
+ <h2>جواز السفر</h2><div class="notice">ملفك الشخصي في MEETORA</div>
+ <div class="statGrid" style="margin-top:16px"><div class="statBox"><strong>0</strong><div class="muted">أصدقاء</div></div><div class="statBox"><strong>0</strong><div class="muted">محادثات</div></div><div class="statBox"><strong>0</strong><div class="muted">إنجازات</div></div></div>
+ <div class="settingRow"><span>الاسم الظاهر</span><strong id="profileGuestName">ضيف</strong></div>
+ <div class="settingRow"><span>حالة الحساب</span><strong>ضيف</strong></div>
+ <button class="btn primary" onclick="openSettings()">الإعدادات ⚙</button>
+</section>
+<section id="friendsPage" class="card pagePanel hidden">
+ <h2>الأصدقاء</h2><div class="settingRow">ستظهر هنا طلبات الصداقة المقبولة من غرفك الخاصة.</div>
+ <div class="muted">لا توجد قائمة أصدقاء بعد.</div>
+</section>
+<nav class="bottomNav hidden" id="bottomNav" aria-label="التنقل">
+ <button id="navProfile" onclick="switchPage('profilePage')">الملف الشخصي　♙</button>
+ <button id="navChat" class="active" onclick="switchPage('mainPage')">الدردشة　▢</button>
+ <button id="navFriends" onclick="switchPage('friendsPage')">الأصدقاء　♧</button>
+</nav>
+<div class="sheetShade" id="sheetShade" onclick="closeSettings()"></div>
+<div class="sheet" id="settingsSheet"><div class="sheetGrip"></div><div class="row" style="justify-content:space-between"><h2>الإعدادات</h2><button class="btn secondary" onclick="closeSettings()">✕</button></div>
+ <div class="settingRow"><strong>المظهر</strong><div class="row"><button class="btn primary" onclick="setTheme(false)">فاتح</button><button class="btn secondary" onclick="setTheme(true)">داكن</button></div></div>
+ <div class="settingRow"><strong>اللغة</strong><div class="row"><button class="btn secondary" onclick="setLang('ar')">العربية</button><button class="btn secondary" onclick="setLang('en')">English</button></div></div>
+ <div class="settingRow"><span>خصوصية الحساب</span><strong>غرف خاصة بالدعوة</strong></div>
+</div>
 <div class="foot" data-i18n="footer">MEETORA · Private invite-only rooms · Prototype</div>
 </main>
 <script>
@@ -50,11 +107,18 @@ ar:{createShort:'إنشاء غرفة',joinShort:'دخول غرفة',tag:'غرف 
 };
 function applyLanguage(){const t=translations[currentLang];document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.dataset.i18nPlaceholder;if(t[k])el.placeholder=t[k]});$('langToggle').textContent=currentLang==='en'?'العربية':'English'}
 
+
+function switchPage(id){['mainPage','profilePage','friendsPage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));['navChat','navProfile','navFriends'].forEach(x=>$(x).classList.remove('active'));const map={mainPage:'navChat',profilePage:'navProfile',friendsPage:'navFriends'};$(map[id]).classList.add('active');}
+function openSettings(){$('sheetShade').classList.add('open');$('settingsSheet').classList.add('open')}
+function closeSettings(){$('sheetShade').classList.remove('open');$('settingsSheet').classList.remove('open')}
+function setTheme(dark){document.body.classList.toggle('darkMode',dark)}
+function setLang(lang){currentLang=lang;applyLanguage();closeSettings()}
+
 function toggleLanguage(){currentLang=currentLang==='en'?'ar':'en';applyLanguage()}
 
 const $=id=>document.getElementById(id);
 applyLanguage();
-function show(id){['setup','auth','lobby','room'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('roomQuickActions').classList.toggle('hidden',id!=='lobby');if(id!=='lobby'){$('createPanel').classList.add('hidden');$('joinPanel').classList.add('hidden')}}
+function show(id){['setup','auth','lobby','room'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('bottomNav').classList.toggle('hidden',id!=='lobby');if(id==='lobby')switchPage('mainPage');$('roomQuickActions').classList.toggle('hidden',id!=='lobby');if(id!=='lobby'){$('createPanel').classList.add('hidden');$('joinPanel').classList.add('hidden')}}
 function toggleRoomPanel(id){const el=$(id),wasOpen=!el.classList.contains('hidden');$('createPanel').classList.add('hidden');$('joinPanel').classList.add('hidden');if(!wasOpen){el.classList.remove('hidden');el.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 function connect(){const url=$('supabaseUrl').value.trim(),key=$('supabaseKey').value.trim();try{if(!url||!key)throw Error('Enter both Supabase settings.');sb=window.supabase.createClient(url,key);localStorage.setItem('meetora_url',url);localStorage.setItem('meetora_key',key);$('setupStatus').textContent='Connected to Supabase.';boot()}catch(e){$('setupStatus').textContent=e.message}}
 let authListenerStarted=false,booting=false;
