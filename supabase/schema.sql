@@ -35,7 +35,7 @@ using (exists(select 1 from public.meetora_members m where m.room_id=id and m.us
 
 drop policy if exists "Members can view room members" on public.meetora_members;
 create policy "Members can view room members" on public.meetora_members for select to authenticated
-using (exists(select 1 from public.meetora_members mine where mine.room_id=room_id and mine.user_id=auth.uid()));
+using (exists(select 1 from public.meetora_members mine where mine.room_id=meetora_members.room_id and mine.user_id=auth.uid()));
 
 drop policy if exists "Members can read room messages" on public.meetora_messages;
 create policy "Members can read room messages" on public.meetora_messages for select to authenticated
