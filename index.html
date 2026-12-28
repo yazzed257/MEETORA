@@ -18,9 +18,7 @@
 <button class="btn primary" onclick="connect()">Connect</button><div id="setupStatus" class="status"></div>
 </section>
 <section id="auth" class="card hidden">
-<h2>Sign in to MEETORA</h2><p class="muted">Use your email to receive a one-time sign-in link.</p>
-<input id="email" class="field" type="email" autocomplete="email" placeholder="Email address">
-<button class="btn primary" onclick="sendLink()">Send sign-in link</button><button class="btn secondary" onclick="signOut()">Sign out</button><div id="authStatus" class="status"></div>
+<h2>Starting a guest session…</h2><p class="muted">MEETORA creates a temporary guest identity automatically. No email or password needed.</p><div id="authStatus" class="status"></div>
 </section>
 <section id="lobby" class="hidden">
 <div class="hero"><div class="eyebrow">MEET · CONNECT · DISCOVER</div><h1>Good conversations<br><span class="grad">start with a hello.</span></h1><p>Create a private room and invite people you already know. There is no public random matching.</p></div>
@@ -41,9 +39,8 @@ let sb=null,user=null,currentRoom=null,channel=null,inviteCode='';
 const $=id=>document.getElementById(id);
 function show(id){['setup','auth','lobby','room'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
 function connect(){const url=$('supabaseUrl').value.trim(),key=$('supabaseKey').value.trim();try{if(!url||!key)throw Error('Enter both Supabase settings.');sb=window.supabase.createClient(url,key);localStorage.setItem('meetora_url',url);localStorage.setItem('meetora_key',key);$('setupStatus').textContent='Connected to Supabase.';boot()}catch(e){$('setupStatus').textContent=e.message}}
-async function boot(){if(!sb){const u=localStorage.getItem('meetora_url'),k=localStorage.getItem('meetora_key');if(u&&k){$('supabaseUrl').value=u;$('supabaseKey').value=k;sb=window.supabase.createClient(u,k)}}if(!sb){show('setup');return}const {data:{session}}=await sb.auth.getSession();user=session?.user||null;show(user?'lobby':'auth');sb.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;show(user?'lobby':'auth')});}
-async function sendLink(){const email=$('email').value.trim();if(!email)return $('authStatus').textContent='Enter your email.';const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin}});$('authStatus').textContent=error?error.message:'Check your inbox for the sign-in link.'}
-async function signOut(){if(sb)await sb.auth.signOut();user=null;show('auth')}
+let authListenerStarted=false,booting=false;
+async function boot(){if(booting)return;booting=true;try{if(!sb){const u=localStorage.getItem('meetora_url'),k=localStorage.getItem('meetora_key');if(u&&k){$('supabaseUrl').value=u;$('supabaseKey').value=k;sb=window.supabase.createClient(u,k)}}if(!sb){show('setup');return}show('auth');$('authStatus').textContent='Preparing your guest session…';let {data:{session},error}=await sb.auth.getSession();if(error)throw error;if(!session){const result=await sb.auth.signInAnonymously();session=result.data?.session;error=result.error;if(error)throw error}user=session?.user||null;if(!user)throw Error('Could not start a guest session. Please try again.');show('lobby');$('authStatus').textContent='';if(!authListenerStarted){authListenerStarted=true;sb.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;if(user)show('lobby');});}}catch(e){show('auth');$('authStatus').textContent='Guest sign-in failed: '+(e.message||'Please try again.');}finally{booting=false;}}
 function nick(){return $('nickname').value.trim().slice(0,24)||'Guest'}
 async function createRoom(){const {data,error}=await sb.rpc('meetora_create_room',{p_nickname:nick()});if(error)return alert(error.message);const row=Array.isArray(data)?data[0]:data;await openRoom(row.room_id,row.room_code)}
 async function joinRoom(){const c=$('roomcode').value.trim().toUpperCase();if(c.length<6)return alert('Enter the complete invite code.');const {data,error}=await sb.rpc('meetora_join_room',{p_code:c,p_nickname:nick()});if(error)return alert(error.message);const row=Array.isArray(data)?data[0]:data;await openRoom(row.room_id,row.room_code)}
