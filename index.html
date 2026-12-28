@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEETORA — Meet. Connect. Discover.</title>
+<style>
+:root{--bg:#090d1b;--panel:#111a30;--line:#263451;--text:#f5f7ff;--muted:#9aa8c4;--blue:#6c8cff;--cyan:#56d9e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#182650 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input{font:inherit}.wrap{max-width:1120px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:70px}.brand{font-size:25px;font-weight:850;letter-spacing:2px}.brand span{color:var(--cyan)}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--muted);font-size:12px}
+.hero{max-width:720px;margin:0 auto 42px;text-align:center}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.04;margin:15px 0}.grad{background:linear-gradient(90deg,#fff,#8eb4ff,#67e3e7);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:570px;margin:0 auto 24px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.card{background:linear-gradient(145deg,rgba(23,35,62,.96),rgba(13,21,40,.96));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 70px #0003}.card h2{margin:0 0 7px;font-size:20px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}.field{width:100%;background:#0a1225;border:1px solid var(--line);color:white;border-radius:12px;padding:13px 14px;outline:none}.field:focus{border-color:var(--blue)}.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;cursor:pointer}.primary{background:linear-gradient(100deg,#6687ff,#6cdbeb);color:#071124}.secondary{background:#1a2947;color:#e7edff;border:1px solid #31456d}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{background:#0b1428;border:1px solid var(--line);border-radius:15px;padding:15px}.feature b{display:block;margin:7px 0 3px}.feature small{color:var(--muted)}.symbol{font-size:22px}.safe{display:flex;gap:12px;align-items:flex-start;background:#102b2b;border:1px solid #1c5754;border-radius:14px;padding:14px;margin-top:18px;color:#bcebe6;font-size:13px}.room{display:none}.roomhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.video{height:290px;background:radial-gradient(circle at 50% 35%,#263b6b,#10182d 65%);border:1px solid var(--line);border-radius:18px;display:grid;place-items:center;text-align:center;color:var(--muted)}.video .cam{font-size:42px}.chatlog{height:170px;overflow:auto;background:#0a1225;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}.msg{padding:7px 10px;background:#192849;border-radius:10px;margin:6px 0;width:fit-content;max-width:90%}.chatrow{display:flex;gap:8px}.chatrow input{flex:1;min-width:0}.foot{text-align:center;color:#73819f;font-size:12px;margin:28px 0 8px}
+@media(max-width:760px){.wrap{padding:17px}.top{margin-bottom:45px}.grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.hero p{font-size:15px}.card{padding:19px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">MEET<span>ORA</span></div><div class="pill">PRIVATE ROOMS · SAFE BY DESIGN</div></header>
+<section id="lobby">
+<div class="hero"><div class="eyebrow">MEET · CONNECT · DISCOVER</div><h1>Good conversations<br><span class="grad">start with a hello.</span></h1><p>A simple space to talk with people you know. Create a private room and invite others with a room code.</p></div>
+<div class="grid">
+<section class="card"><h2>Create a private room</h2><p class="sub">Start a room and share its invite code with people you trust.</p><input id="nickname" class="field" maxlength="20" placeholder="Choose a nickname"><div class="actions"><button class="btn primary" onclick="createRoom()">Create room</button></div><div class="safe"><span>🛡️</span><span>Rooms are invite-only in this starter. Never share personal details, and leave or report any conversation that makes you uncomfortable.</span></div></section>
+<section class="card"><h2>Join with a code</h2><p class="sub">Enter an invite code from someone you know.</p><input id="roomcode" class="field" maxlength="8" placeholder="Room code"><div class="actions"><button class="btn secondary" onclick="joinRoom()">Join room</button></div></section>
+</div>
+<div class="features"><div class="feature"><div class="symbol">💬</div><b>Live chat</b><small>A clean space for messages.</small></div><div class="feature"><div class="symbol">🎙️</div><b>Voice-ready</b><small>Mic controls planned for the next build.</small></div><div class="feature"><div class="symbol">📹</div><b>Video-ready</b><small>Camera controls planned for the next build.</small></div></div>
+</section>
+<section id="room" class="room">
+<div class="roomhead"><div><div class="brand">MEET<span>ORA</span></div><div class="sub" id="roomlabel">Private room</div></div><button class="btn secondary" onclick="leaveRoom()">Leave room</button></div>
+<div class="grid"><div class="card"><div class="video"><div><div class="cam">▣</div><b>Video calling is not connected yet</b><div class="sub">A secure signaling service is needed before camera and microphone can connect.</div></div></div><div class="actions"><button class="btn secondary" disabled>🎙️ Microphone (coming soon)</button><button class="btn secondary" disabled>📹 Camera (coming soon)</button></div></div>
+<div class="card"><h2>Room chat</h2><p class="sub">Prototype messages are stored only in this browser session.</p><div id="chatlog" class="chatlog"><div class="msg">Welcome to MEETORA 👋</div></div><div class="chatrow"><input id="message" class="field" placeholder="Write a message…" maxlength="500" onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn primary" onclick="sendMessage()">Send</button></div></div></div>
+<div class="safe"><span>🛡️</span><span>Only invite people you know and trust. Do not share your address, school, phone number, passwords, or private photos.</span></div>
+</section>
+<div class="foot">MEETORA prototype · Private invite-only rooms · Not a production chat service</div>
+</main>
+<script>
+function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function enter(c){const nick=document.getElementById('nickname').value.trim()||'Guest';document.getElementById('lobby').style.display='none';document.getElementById('room').style.display='block';document.getElementById('roomlabel').textContent='Room '+c+' · signed in as '+nick;document.getElementById('chatlog').innerHTML='<div class="msg">Welcome, '+escapeHtml(nick)+'. Share this code only with people you trust: <b>'+c+'</b></div>'}
+function createRoom(){enter(code())}
+function joinRoom(){const c=document.getElementById('roomcode').value.trim().toUpperCase();if(c.length<4){alert('Enter a valid invite code.');return}enter(c)}
+function leaveRoom(){document.getElementById('room').style.display='none';document.getElementById('lobby').style.display='block'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sendMessage(){const input=document.getElementById('message'),v=input.value.trim();if(!v)return;const d=document.createElement('div');d.className='msg';d.textContent=v;document.getElementById('chatlog').appendChild(d);input.value='';document.getElementById('chatlog').scrollTop=99999}
+</script></body></html>
