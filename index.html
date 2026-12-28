@@ -3,319 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>MEETORA — محادثات خاصة</title>
+<title>MEETORA — تحدث مع شخص جديد</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
   color-scheme:light;
-  --bg:#f9f4e7;
-  --bg-dot:#e9e1cf;
-  --card:#fffdf8;
-  --soft:#f3eee2;
-  --line:#e6decb;
-  --text:#2f281f;
-  --muted:#877b6a;
-  --accent:#f4c542;
-  --accent-dark:#e0b12e;
-  --green:#3cb878;
-  --prem-bg:#edf7fa;
-  --prem-border:#bfe2ed;
-  --prem-accent:#298ca8;
-  --shadow:0 6px 24px rgba(58,44,21,.07);
+  --bg:#f9f4e7;--bg-dot:#e9e1cf;--card:#fffdf8;--soft:#f3eee2;--line:#e6decb;
+  --text:#2f281f;--muted:#877b6a;--accent:#f4c542;--accent-dark:#e0b12e;--green:#3cb878;
+  --prem-bg:#edf7fa;--prem-border:#bfe2ed;--prem-accent:#298ca8;--shadow:0 6px 24px rgba(58,44,21,.07);
 }
 body.darkMode{
   color-scheme:dark;
-  --bg:#121318;
-  --bg-dot:#22242d;
-  --card:#1b1d24;
-  --soft:#252832;
-  --line:#343947;
-  --text:#f5f2e9;
-  --muted:#a6aab8;
-  --accent:#f4c542;
-  --accent-dark:#d9ac2f;
-  --prem-bg:#142830;
-  --prem-border:#255061;
-  --prem-accent:#5ec2de;
-  --shadow:0 8px 28px rgba(0,0,0,.35);
+  --bg:#121318;--bg-dot:#22242d;--card:#1b1d24;--soft:#252832;--line:#343947;
+  --text:#f5f2e9;--muted:#a6aab8;--accent:#f4c542;--accent-dark:#d9ac2f;
+  --prem-bg:#142830;--prem-border:#255061;--prem-accent:#5ec2de;--shadow:0 8px 28px rgba(0,0,0,.35);
 }
-
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden}
+html,body{margin:0;height:100%}
 body{
-  background-color:var(--bg);
-  background-image:radial-gradient(var(--bg-dot) 1.5px,transparent 1.5px);
-  background-size:20px 20px;
-  color:var(--text);
+  background-color:var(--bg);background-image:radial-gradient(var(--bg-dot) 1.5px,transparent 1.5px);
+  background-size:20px 20px;color:var(--text);
   font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
 }
 .hidden{display:none!important}
-
-/* Full-screen App Shell */
-.appShell{
-  height:100dvh;
-  max-width:560px;
-  margin:0 auto;
-  display:flex;
-  flex-direction:column;
-  padding:8px 12px 10px;
-  gap:8px;
-}
-
-/* Top Header */
-.top{
-  flex-shrink:0;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:4px 0;
-}
+.appShell{min-height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:8px 12px 12px;gap:8px}
+.chatLock{height:100dvh;overflow:hidden}
+.top{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}
 .topLeft{display:flex;align-items:center;gap:8px}
-.iconPill{
-  width:42px;height:42px;border-radius:999px;
-  border:1px solid var(--line);background:var(--card);color:var(--text);
-  display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);
-}
-.accountPill{
-  height:42px;padding:0 14px;border-radius:999px;
-  border:1px solid var(--line);background:var(--card);color:var(--text);
-  display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;
-  cursor:pointer;box-shadow:var(--shadow);white-space:nowrap;
-}
+.iconPill{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+.accountPill{height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow);white-space:nowrap}
 .brandWrap{display:flex;align-items:center;gap:10px;text-align:right}
 .brandMeta{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
-.brandName{font-size:19px;font-weight:900;letter-spacing:.3px;color:var(--text)}
+.brandName{font-size:19px;font-weight:900}
 .onlineLine{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-top:2px}
-.onlineDot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
-.brandBadge{
-  width:44px;height:44px;border-radius:14px;background:var(--accent);
-  border:2px solid var(--text);display:grid;place-items:center;
-  box-shadow:0 3px 0 rgba(47,40,31,.16);
-}
+.onlineDot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.brandBadge{width:44px;height:44px;border-radius:14px;background:var(--accent);border:2px solid var(--text);display:grid;place-items:center;box-shadow:0 3px 0 rgba(47,40,31,.16)}
 
-/* Main Flexible Area */
 .mainArea{flex:1;min-height:0;display:flex;flex-direction:column}
-.scrollPage{flex:1;min-height:0;overflow-y:auto;padding-bottom:6px}
-
-/* Cards */
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:28px;
-  padding:16px;box-shadow:var(--shadow);
-}
+.scrollPage{flex:1;min-height:0;overflow-y:auto;padding-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px;box-shadow:var(--shadow)}
 .chatCard{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px}
 .softBox{background:var(--soft);border-radius:20px;padding:13px 15px}
-.cardTitle{font-size:21px;font-weight:900;margin:0 0 12px;display:flex;align-items:center;gap:8px}
 .muted{color:var(--muted);font-size:13px;margin:0}
-
-/* Inputs & Buttons */
-.field{
-  width:100%;padding:13px 16px;border-radius:999px;
-  border:1px solid var(--line);background:var(--soft);color:var(--text);
-  font-size:14px;outline:none;margin:6px 0;
-}
-.field:focus{border-color:var(--accent-dark)}
-.btn{
-  border:0;border-radius:999px;padding:11px 16px;font-weight:800;font-size:14px;
-  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .primary{background:var(--accent);color:#261f16}
 .secondary{background:var(--card);color:var(--text);border:1px solid var(--line)}
 .softBtn{background:var(--soft);color:var(--text);border:1px solid var(--line)}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.between{justify-content:space-between}
+.field{width:100%;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-size:14px;outline:none;margin:6px 0}
 .status{color:#a87f17;font-size:12px;font-weight:700;min-height:18px}
-body.darkMode .status{color:#f4c542}
 
-/* Chat Header & Log */
-.chatHeaderBar{
-  flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding-bottom:10px;
-}
+/* Landing Page */
+.heroCard{text-align:center;padding:24px 18px;margin-bottom:12px}
+.heroLogo{width:76px;height:76px;border-radius:22px;background:var(--accent);border:2px solid var(--text);margin:0 auto 14px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(47,40,31,.15)}
+.heroTitle{margin:0;font-size:28px;font-weight:900;line-height:1.2}
+.heroSub{color:var(--muted);margin:8px 0 18px;font-size:14px}
+.startCta{width:100%;height:52px;border-radius:999px;border:0;background:var(--accent);color:#261f16;font-size:17px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.quickFilterRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.filterPill{height:44px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-weight:800;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.ageNote{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.ageNote u{text-underline-offset:3px}
+.communityTitle{font-weight:900;font-size:15px;margin:14px 4px 8px}
+.socialGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.socialBtn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 8px;font-size:12.5px;font-weight:800;color:var(--text);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:5px}
+
+/* Chat */
+.chatHeaderBar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px}
 .peerInfo{display:flex;align-items:center;gap:10px;min-width:0}
-.peerAvatar{
-  width:42px;height:42px;border-radius:50%;background:var(--soft);
-  border:1px solid var(--line);display:grid;place-items:center;font-size:21px;flex-shrink:0;
-}
+.peerAvatar{width:42px;height:42px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-size:21px;flex-shrink:0}
 .peerName{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .peerSub{font-size:12px;color:var(--muted)}
-.chatlog{
-  flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;
-  justify-content:flex-end;gap:8px;padding:8px 2px;
-}
-.sysPill{
-  align-self:center;background:var(--soft);color:var(--muted);
-  border-radius:999px;padding:7px 14px;font-size:12.5px;text-align:center;
-}
-.msg{
-  max-width:82%;padding:10px 14px;border-radius:20px;
-  background:var(--soft);color:var(--text);font-size:14px;
-  overflow-wrap:anywhere;align-self:flex-start;
-}
+.chatlog{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:8px 2px}
+.sysPill{align-self:center;background:var(--soft);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:12.5px;text-align:center}
+.msg{max-width:82%;padding:10px 14px;border-radius:20px;background:var(--soft);color:var(--text);font-size:14px;overflow-wrap:anywhere;align-self:flex-start}
 .msg.me{background:var(--accent);color:#261f16;align-self:flex-end}
-.msg b{display:block;font-size:11px;opacity:.7;margin-bottom:2px}
-
-/* Feedback thumbs */
-.feedbackRow{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  margin-top:6px;flex-shrink:0;
-}
-.thumbBtn{
-  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
-  background:var(--soft);cursor:pointer;font-size:17px;display:grid;place-items:center;
-}
+.feedbackRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;flex-shrink:0}
+.thumbBtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:17px}
 .thumbBtn.active{background:var(--accent);border-color:var(--accent)}
+.composerBar{flex-shrink:0;display:flex;align-items:center;gap:7px;padding-top:10px}
+.skipPill{height:44px;padding:0 14px;border-radius:999px;flex-shrink:0;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:800;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.inputPillWrap{flex:1;min-width:0;display:flex;align-items:center;gap:5px;background:var(--card);border:1.5px solid var(--accent-dark);border-radius:999px;padding:2px 6px 2px 10px;height:44px}
+.inputPillWrap input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font-size:14px;padding:8px 2px;outline:none}
+.miniAddFriend{width:30px;height:30px;border-radius:50%;flex-shrink:0;border:1.2px dashed var(--muted);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center;padding:0}
+.miniAddFriend svg{width:15px;height:15px}
+.plusMini{width:28px;height:28px;border-radius:50%;border:0;background:var(--soft);color:var(--text);font-size:17px;cursor:pointer;flex-shrink:0;display:grid;place-items:center}
+.sendCircle{width:44px;height:44px;border-radius:50%;border:0;flex-shrink:0;background:var(--accent);color:#261f16;cursor:pointer;display:grid;place-items:center}
+.nextFullBtn{flex-shrink:0;width:100%;height:48px;border-radius:999px;border:0;background:var(--accent);color:#261f16;font-weight:900;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
 
-/* Composer Bar (Add Friend INSIDE input pill, compact) */
-.composerBar{
-  flex-shrink:0;display:flex;align-items:center;gap:7px;padding-top:10px;
-}
-.skipPill{
-  height:44px;padding:0 14px;border-radius:999px;flex-shrink:0;
-  border:1px solid var(--line);background:var(--card);color:var(--text);
-  font-weight:800;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
-}
-.inputPillWrap{
-  flex:1;min-width:0;display:flex;align-items:center;gap:5px;
-  background:var(--card);border:1.5px solid var(--accent-dark);border-radius:999px;
-  padding:2px 6px 2px 10px;height:44px;
-}
-.inputPillWrap input{
-  flex:1;min-width:0;border:0;background:transparent;color:var(--text);
-  font-size:14px;padding:8px 2px;outline:none;
-}
-.miniAddFriend{
-  width:30px;height:30px;border-radius:50%;flex-shrink:0;
-  border:1.2px dashed var(--muted);background:transparent;color:var(--text);
-  cursor:pointer;display:grid;place-items:center;padding:0;
-}
-.miniAddFriend svg{width:15px;height:15px;display:block}
-.plusMini{
-  width:28px;height:28px;border-radius:50%;border:0;background:var(--soft);
-  color:var(--text);font-size:17px;cursor:pointer;flex-shrink:0;display:grid;place-items:center;
-}
-.sendCircle{
-  width:44px;height:44px;border-radius:50%;border:0;flex-shrink:0;
-  background:var(--accent);color:#261f16;cursor:pointer;display:grid;place-items:center;
-}
-.nextFullBtn{
-  flex-shrink:0;width:100%;height:48px;border-radius:999px;border:0;
-  background:var(--accent);color:#261f16;font-weight:900;font-size:16px;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;
-}
-
-/* Passport / Stats / Flags */
-.mapMock{
-  height:130px;border-radius:20px;background:var(--soft);border:1px solid var(--line);
-  position:relative;overflow:hidden;margin-bottom:12px;
-  background-image:radial-gradient(#cbbda2 2px,transparent 2px);background-size:14px 14px;
-}
-.mapMock::after{
-  content:"خريطة العالم · 193 دولة";position:absolute;inset:0;display:grid;place-items:center;
-  font-weight:700;font-size:13px;color:var(--muted);background:linear-gradient(180deg,transparent,rgba(243,238,226,.78));
-}
-body.darkMode .mapMock::after{background:linear-gradient(180deg,transparent,rgba(37,40,50,.85))}
-.progressHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
-.percentPill{background:var(--soft);padding:6px 12px;border-radius:999px;font-weight:800;font-size:12.5px}
-.flagBig{font-size:22px;font-weight:900}
+/* Passport & Friends */
+.mapMock{height:125px;border-radius:20px;background:var(--soft);border:1px solid var(--line);margin-bottom:12px;background-image:radial-gradient(#cbbda2 2px,transparent 2px);background-size:14px 14px;display:grid;place-items:center;color:var(--muted);font-weight:700;font-size:13px}
 .statGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 .statGrid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
-.statBox{background:var(--soft);border-radius:18px;padding:12px 10px;text-align:center}
-.statBox strong{display:block;font-size:16px;margin-bottom:2px}
-.statCardRow{background:var(--soft);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.statCardRow strong{font-size:17px}
-.achievementBtn{
-  width:100%;padding:12px;border-radius:999px;margin-bottom:10px;border:1px solid var(--line);
-  background:var(--card);color:var(--text);font-weight:800;font-size:14.5px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:8px;
-}
-.saveStrip{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:var(--soft);border-radius:20px;padding:12px 14px;margin-bottom:10px;
-}
-.saveStripText{font-weight:700;font-size:13.5px}
-.segToggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);padding:4px;border-radius:999px;margin-bottom:12px}
+.statBox,.statCardRow{background:var(--soft);border-radius:18px;padding:12px;text-align:center}
+.statCardRow{text-align:right;display:flex;flex-direction:column;gap:2px}
+.segToggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);padding:4px;border-radius:999px;margin:10px 0}
 .segToggle button{border:0;border-radius:999px;padding:9px;font-weight:800;font-size:13.5px;background:transparent;color:var(--text);cursor:pointer}
 .segToggle button.active{background:var(--accent);color:#261f16}
-.continentTitle{font-size:14px;font-weight:900;margin:12px 0 8px}
-.flagsGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
-.flagTile{
-  aspect-ratio:1.25/1;border-radius:8px;background:var(--soft);border:1px solid var(--line);
-  display:grid;place-items:center;font-size:16px;filter:grayscale(1) opacity(.45);
-}
-.flagTile.collected{filter:none;border-color:var(--accent-dark)}
+.flagsGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:10px}
+.flagTile{aspect-ratio:1.25/1;border-radius:8px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-size:16px;filter:grayscale(1) opacity(.45)}
 
-/* Bottom Navigation */
-.bottomNav{
-  flex-shrink:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;
-  background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);
-}
+/* Bottom Nav */
+.bottomNav{flex-shrink:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
 body.darkMode .bottomNav{background:rgba(27,29,36,.96)}
-.bottomNav button{
-  border:0;border-radius:999px;padding:11px 6px;background:transparent;color:var(--text);
-  font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
-}
+.bottomNav button{border:0;border-radius:999px;padding:11px 6px;background:transparent;color:var(--text);font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
 .bottomNav button.active{background:var(--accent);color:#261f16}
 
-/* Bottom Sheets */
+/* Sheets & Modals */
 .sheetShade{position:fixed;inset:0;background:rgba(25,20,12,.45);z-index:50;display:none}
 .sheetShade.open{display:block}
-.sheet{
-  position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:560px;margin:0 auto;max-height:88vh;overflow-y:auto;
-  background:var(--card);border-radius:30px 30px 0 0;padding:14px 18px 26px;transform:translateY(110%);
-  transition:transform .24s ease;box-shadow:0 -10px 40px rgba(0,0,0,.18);
-}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:560px;margin:0 auto;max-height:90vh;overflow-y:auto;background:var(--card);border-radius:30px 30px 0 0;padding:14px 18px 28px;transform:translateY(110%);transition:transform .24s ease;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 .sheet.open{transform:translateY(0)}
 .sheetGrip{width:54px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 14px}
 .sheetHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .sheetHead h2{margin:0;font-size:20px;font-weight:900}
-.closeX{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--text);font-size:22px;cursor:pointer;display:grid;place-items:center}
-.settingRow{background:var(--soft);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.switch{position:relative;display:inline-block;width:52px;height:30px;flex-shrink:0}
-.switch input{opacity:0;width:0;height:0}
-.slider{position:absolute;cursor:pointer;inset:0;background:#d8d0c0;border-radius:99px;transition:.2s}
-.slider::before{position:absolute;content:"";height:24px;width:24px;right:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
-.switch input:checked + .slider{background:var(--accent)}
-.switch input:checked + .slider::before{transform:translateX(-22px)}
+.closeX{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--text);font-size:22px;cursor:pointer}
 
-/* More / Region / Interests */
-.regionBox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;margin-bottom:12px}
-.regionGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.regionPill{
-  border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;
-  padding:10px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;
-}
-.regionPill.active{background:var(--accent);border-color:var(--accent);color:#261f16}
-.regionFull{grid-column:1 / -1;justify-content:center}
-.premTag{background:#e7f3f7;color:#276b82;border:1px solid #b9dce8;border-radius:999px;padding:2px 7px;font-size:10.5px;font-weight:800}
-body.darkMode .premTag{background:#18323d;color:#6ec8e3;border-color:#2a5a6e}
-.actionPair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.actionPill{padding:13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--text)}
-.actionPill.block{color:#c93b3b}
-.interestsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.interestCard{border:1.5px solid var(--line);background:var(--soft);color:var(--text);border-radius:18px;padding:13px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:800;text-align:center}
-.interestCard.selected{background:#fff4cf;border-color:var(--accent-dark);color:#261f16}
-body.darkMode .interestCard.selected{background:#3b3114;color:#f7df8d}
-.sheetFooterRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+/* Continents Sheet */
+.contList{display:flex;flex-direction:column;gap:8px}
+.contBtn{width:100%;padding:14px 16px;border-radius:20px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.contBtn.active{background:var(--accent);border-color:var(--accent);color:#261f16}
+.premTag{background:#e7f3f7;color:#276b82;border:1px solid #b9dce8;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800}
 
-/* Premium Card */
-.premCard{background:var(--prem-bg);border:1.5px solid var(--prem-border);border-radius:24px;padding:16px;margin-top:14px}
-.premHead{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;margin-bottom:4px}
+/* Premium & Plans */
+.premCard{background:var(--prem-bg);border:1.5px solid var(--prem-border);border-radius:24px;padding:16px}
 .premRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--prem-border);font-size:13px}
 .premRow:last-of-type{border-bottom:0}
-.premPlanBox{margin-top:12px;padding:13px 16px;border-radius:18px;background:var(--card);border:2px solid var(--prem-accent);display:flex;align-items:center;justify-content:space-between}
-.authBtn{width:100%;padding:13px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font-weight:800;font-size:15px;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+.trialBox{margin-top:12px;padding:14px 16px;border-radius:18px;background:var(--card);border:2px solid var(--prem-accent);display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.plansGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.planCard{position:relative;border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:12px 8px;text-align:center;cursor:pointer}
+.planCard.selected{border-color:var(--prem-accent);background:#f3fafc}
+.bestBadge{position:absolute;top:-10px;right:50%;transform:translateX(50%);background:#298ca8;color:#fff;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.ctaYellow{width:100%;height:48px;border-radius:999px;border:0;background:var(--accent);color:#261f16;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
+.settingRow{background:var(--soft);border-radius:20px;padding:13px 15px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.interestsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.interestCard{border:1.5px solid var(--line);background:var(--soft);color:var(--text);border-radius:18px;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:800}
+.interestCard.selected{background:#fff4cf;border-color:var(--accent-dark);color:#261f16}
+.dangerPair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dangerBtn{padding:12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
+.currencyRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.currBtn{padding:11px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}
+.currBtn.active{border-color:var(--text);background:var(--soft)}
+.payBox{background:var(--soft);border-radius:20px;padding:14px;margin-top:10px}
+.applePayBtn{width:100%;height:46px;border-radius:12px;border:0;background:#000;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-bottom:10px}
 </style>
 </head>
 <body>
-<div class="appShell">
+<div class="appShell" id="appShell">
 
-  <!-- Top Header -->
+  <!-- Header -->
   <header class="top">
     <div class="topLeft">
-      <button class="iconPill" onclick="openSheet('settingsSheet')" aria-label="الإعدادات">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </button>
+      <button class="iconPill" onclick="openSheet('settingsSheet')" aria-label="الإعدادات">⚙️</button>
       <button class="accountPill" onclick="openSheet('accountSheet')">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>الحساب</span>
+        <span>👤</span><span id="accountPillLabel">الحساب</span>
       </button>
     </div>
     <div class="brandWrap">
@@ -323,35 +162,73 @@ body.darkMode .interestCard.selected{background:#3b3114;color:#f7df8d}
         <div class="brandName">MEETORA</div>
         <div class="onlineLine"><span class="onlineDot"></span><span id="onlineCounter">0 متصل</span></div>
       </div>
-      <div class="brandBadge">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="#261f16"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
-      </div>
+      <div class="brandBadge">💬</div>
     </div>
   </header>
 
   <main class="mainArea">
     <!-- Setup -->
     <section id="setup" class="card">
-      <h2 class="cardTitle">الاتصال بـ MEETORA</h2>
+      <h2 style="margin:0 0 8px">الاتصال بـ MEETORA</h2>
       <p class="muted">أدخل رابط مشروع Supabase والمفتاح العام لتفعيل المطابقة الحقيقية.</p>
-      <input id="supabaseUrl" class="field" placeholder="رابط مشروع Supabase (https://….supabase.co)">
-      <input id="supabaseKey" class="field" placeholder="مفتاح anon / publishable العام">
+      <input id="supabaseUrl" class="field" placeholder="Supabase Project URL">
+      <input id="supabaseKey" class="field" placeholder="Supabase anon key">
       <button class="btn primary" style="width:100%;margin-top:6px" onclick="connect()">اتصال</button>
-      <div id="setupStatus" class="status" style="margin-top:8px"></div>
+      <div id="setupStatus" class="status"></div>
     </section>
 
     <!-- Auth -->
     <section id="auth" class="card hidden">
-      <h2 class="cardTitle">جارٍ بدء جلسة الضيف…</h2>
-      <p class="muted">يتم تفعيل الهوية المؤقتة والاتصال الفعلي.</p>
-      <div id="authStatus" class="status" style="margin-top:8px"></div>
+      <h2 style="margin:0 0 8px">جارٍ بدء جلسة الضيف…</h2>
+      <div id="authStatus" class="status"></div>
     </section>
 
-    <!-- Lobby / Pages -->
+    <!-- App Pages -->
     <section id="lobby" class="mainArea hidden">
 
-      <!-- Page 1: Real Random Matching Chat -->
-      <div id="mainPage" class="card chatCard">
+      <!-- Landing Page (Matching Screenshot 19 & 21) -->
+      <div id="landingPage" class="scrollPage">
+        <div class="card heroCard">
+          <div class="heroLogo">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#261f16" stroke-width="2.2">
+              <rect x="3" y="4" width="13" height="9" rx="3" fill="#fff"/>
+              <rect x="8" y="11" width="13" height="9" rx="3" fill="#e9b7c8"/>
+            </svg>
+          </div>
+          <h1 class="heroTitle">MEETORA:<br>تحدّث مع شخص جديد.</h1>
+          <p class="heroSub">دردشة مجهولة ومجانية مع غرباء.</p>
+
+          <button class="startCta" onclick="enterChatMatch()">
+            <span>💬</span><span>ابدأ الدردشة</span>
+          </button>
+
+          <div class="quickFilterRow">
+            <button class="filterPill" onclick="openSheet('continentsSheet')">
+              <span>🌐</span><span id="landingRegionLabel">عالمي</span><span>▾</span>
+            </button>
+            <button class="filterPill" onclick="openSheet('interestsSheet')">
+              <span>🎛️</span><span id="landingInterestsLabel">الاهتمامات</span>
+            </button>
+          </div>
+
+          <p class="ageNote">
+            للبالغين فقط (+18). بالضغط على «ابدأ الدردشة» تؤكد أن عمرك 18 عاماً أو أكثر، وتوافق على <u>شروط الاستخدام</u> و<u>سياسة الخصوصية</u>.
+          </p>
+        </div>
+
+        <div class="communityTitle">انضم إلى المجتمع</div>
+        <div class="socialGrid">
+          <a class="socialBtn" href="#telegram" onclick="event.preventDefault()">Telegram</a>
+          <a class="socialBtn" href="#discord" onclick="event.preventDefault()">Discord</a>
+          <a class="socialBtn" href="#x" onclick="event.preventDefault()">X</a>
+          <a class="socialBtn" href="#ig" onclick="event.preventDefault()">Instagram</a>
+          <a class="socialBtn" href="#yt" onclick="event.preventDefault()">YouTube</a>
+          <a class="socialBtn" href="#tt" onclick="event.preventDefault()">TikTok</a>
+        </div>
+      </div>
+
+      <!-- Chat Page -->
+      <div id="mainPage" class="card chatCard hidden">
         <div class="chatHeaderBar">
           <div class="peerInfo">
             <div class="peerAvatar" id="peerFlag">🌐</div>
@@ -360,75 +237,47 @@ body.darkMode .interestCard.selected{background:#3b3114;color:#f7df8d}
               <div class="peerSub" id="peerStatus">مطابقة عشوائية مباشرة</div>
             </div>
           </div>
-          <button class="btn softBtn" style="padding:8px 14px;font-size:13px;flex-shrink:0" onclick="openSheet('moreSheet')">··· المزيد</button>
+          <button class="btn softBtn" style="padding:8px 14px;font-size:13px" onclick="openSheet('moreSheet')">··· المزيد</button>
         </div>
 
-        <div class="chatlog" id="matchChat">
-          <div class="sysPill">نوصلك بشخص متصل الآن…</div>
-        </div>
+        <div class="chatlog" id="matchChat"></div>
 
         <div class="feedbackRow hidden" id="chatFeedbackRow">
           <span class="muted">كيف كانت الدردشة؟</span>
-          <button class="thumbBtn" id="thumbUp" onclick="rateChat('up')" aria-label="جيدة">👍🏻</button>
-          <button class="thumbBtn" id="thumbDown" onclick="rateChat('down')" aria-label="سيئة">👎🏻</button>
+          <button class="thumbBtn" id="thumbUp" onclick="rateChat('up')">👍🏻</button>
+          <button class="thumbBtn" id="thumbDown" onclick="rateChat('down')">👎🏻</button>
         </div>
 
-        <!-- Active Composer -->
         <div class="composerBar" id="activeComposerBar">
           <button class="skipPill" type="button" onclick="skipMatch()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M5 5l11 7-11 7V5zm13 0h2v14h-2V5z"/>
-            </svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l11 7-11 7V5zm13 0h2v14h-2V5z"/></svg>
             <span>تخطّي</span>
           </button>
-
           <div class="inputPillWrap">
             <input id="matchMessage" maxlength="500" placeholder="رسالة..." onkeydown="if(event.key==='Enter')sendMatchMessage()">
-            <button class="miniAddFriend" type="button" onclick="requestMatchFriend()" title="إضافة صديق" aria-label="إضافة صديق">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <line x1="19" y1="8" x2="19" y2="14"/>
-                <line x1="16" y1="11" x2="22" y2="11"/>
-              </svg>
+            <button class="miniAddFriend" type="button" onclick="requestMatchFriend()" title="إضافة صديق">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
             </button>
             <button class="plusMini" type="button" onclick="openSheet('roomsSheet')" title="الغرف الخاصة">+</button>
           </div>
-
-          <button class="sendCircle" type="button" onclick="sendMatchMessage()" aria-label="إرسال">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-            </svg>
-          </button>
+          <button class="sendCircle" type="button" onclick="sendMatchMessage()">➤</button>
         </div>
 
-        <!-- Ended Button (Next) -->
         <button class="nextFullBtn hidden" id="nextFullBtn" type="button" onclick="findNextMatch()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M5 5l11 7-11 7V5zm13 0h2v14h-2V5z"/>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l11 7-11 7V5zm13 0h2v14h-2V5z"/></svg>
           <span>التالي</span>
         </button>
       </div>
 
-      <!-- Page 2: Passport -->
+      <!-- Passport Page -->
       <div id="profilePage" class="scrollPage hidden">
         <div class="card">
-          <h2 class="cardTitle"><span>🛂</span><span>جواز السفر</span></h2>
-          <div class="mapMock"></div>
-          <div class="progressHead">
-            <div class="flagBig"><span id="flagCount">0</span> <span class="muted" style="font-size:14px">من 193 علماً</span></div>
-            <div class="percentPill">0% من جميع الأعلام</div>
-          </div>
+          <h2 style="margin:0 0 10px">🛂 جواز السفر</h2>
+          <div class="mapMock">خريطة العالم · 193 دولة</div>
           <div class="statGrid">
             <div class="statBox"><strong>0 من 5</strong><span class="muted">القارات</span></div>
             <div class="statBox"><strong id="statChatsTop">0</strong><span class="muted">دردشات</span></div>
             <div class="statBox"><strong>0</strong><span class="muted">أيام متتالية</span></div>
-          </div>
-          <button class="achievementBtn" onclick="alert('ستظهر الإنجازات هنا قريباً')"><span>🏆</span><span>الإنجازات</span></button>
-          <div class="saveStrip">
-            <span class="saveStripText">احفظ أصدقاءك وجواز سفرك</span>
-            <button class="btn primary" style="padding:9px 16px;font-size:13px" onclick="openSheet('accountSheet')">احفظ تقدمي</button>
           </div>
           <div class="segToggle">
             <button id="tabFlags" onclick="switchPassportTab('flags')">الأعلام 0</button>
@@ -440,150 +289,198 @@ body.darkMode .interestCard.selected{background:#3b3114;color:#f7df8d}
               <div class="statCardRow"><span class="muted">الرسائل المُرسَلة</span><strong id="stSent">0</strong></div>
               <div class="statCardRow"><span class="muted">الرسائل المستلمة</span><strong id="stRecv">0</strong></div>
               <div class="statCardRow"><span class="muted">الوقت في الدردشات</span><strong>0 د</strong></div>
-              <div class="statCardRow"><span class="muted">أطول دردشة</span><strong>لا توجد دردشة بعد</strong></div>
-              <div class="statCardRow"><span class="muted">أعلام هذا العام</span><strong>0</strong></div>
             </div>
           </div>
           <div id="passportFlagsContent" class="hidden">
-            <div class="softBox muted" style="text-align:center;margin-bottom:8px">لا توجد أعلام بعد. تبادل 10 رسائل مع شخص ما لتجمع علمه.</div>
             <div id="flagsContinentsContainer"></div>
           </div>
         </div>
       </div>
 
-      <!-- Page 3: Friends -->
+      <!-- Friends Page -->
       <div id="friendsPage" class="scrollPage hidden">
         <div class="card">
-          <h2 class="cardTitle">الأصدقاء</h2>
-          <div id="friendsListBox" class="softBox muted" style="margin-bottom:12px">
-            لا أصدقاء بعد. أرسل طلب صداقة لشخص تطابقت معه ليظهر هنا بعد القبول.
-          </div>
+          <h2 style="margin:0 0 10px">الأصدقاء</h2>
+          <div class="softBox muted">لا أصدقاء بعد. أرسل طلب صداقة لشخص تطابقت معه ليظهر هنا بعد القبول.</div>
         </div>
       </div>
 
     </section>
 
-    <!-- Private Room View -->
+    <!-- Private Room -->
     <section id="room" class="mainArea hidden">
       <div class="card chatCard">
         <div class="chatHeaderBar">
-          <div>
-            <div class="peerName">MEETORA · <span id="roomInfo"></span></div>
-            <div class="status" id="roomStatus"></div>
-          </div>
-          <div class="row">
-            <button class="btn softBtn" style="padding:7px 11px;font-size:12px" onclick="copyCode()">نسخ الرمز</button>
-            <button class="btn secondary" style="padding:7px 11px;font-size:12px" onclick="leaveRoom()">مغادرة</button>
+          <div><div class="peerName">MEETORA · <span id="roomInfo"></span></div><div class="status" id="roomStatus"></div></div>
+          <div style="display:flex;gap:6px">
+            <button class="btn softBtn" onclick="copyCode()">نسخ</button>
+            <button class="btn secondary" onclick="leaveRoom()">مغادرة</button>
           </div>
         </div>
         <div id="chatlog" class="chatlog"></div>
         <div class="composerBar">
-          <div class="inputPillWrap">
-            <input id="message" maxlength="1000" placeholder="اكتب رسالة…" onkeydown="if(event.key==='Enter')sendMessage()">
-          </div>
-          <button class="sendCircle" onclick="sendMessage()" aria-label="إرسال">➤</button>
+          <div class="inputPillWrap"><input id="message" placeholder="اكتب رسالة…" onkeydown="if(event.key==='Enter')sendMessage()"></div>
+          <button class="sendCircle" onclick="sendMessage()">➤</button>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottomNav hidden" id="bottomNav" aria-label="التنقل">
-    <button id="navFriends" onclick="switchPage('friendsPage')"><span>👥</span><span>الأصدقاء</span></button>
-    <button id="navChat" class="active" onclick="switchPage('mainPage')"><span>💬</span><span>دردشة</span></button>
-    <button id="navProfile" onclick="switchPage('profilePage')"><span>👤</span><span>حسابي</span></button>
+  <nav class="bottomNav hidden" id="bottomNav">
+    <button id="navFriends" onclick="switchPage('friendsPage')">👥 الأصدقاء</button>
+    <button id="navChat" class="active" onclick="switchPage('mainPage')">💬 دردشة</button>
+    <button id="navProfile" onclick="switchPage('profilePage')">👤 حسابي</button>
   </nav>
 </div>
 
-<!-- Sheets -->
 <div class="sheetShade" id="sheetShade" onclick="closeAllSheets()"></div>
 
+<!-- Continents Sheet (Screenshot 20) -->
+<div class="sheet" id="continentsSheet">
+  <div class="sheetGrip"></div>
+  <div class="sheetHead"><h2>القارات</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
+  <p class="muted" style="margin-bottom:10px">دردش في «عالمي» أو قارتك. تُفتح القارات الأخرى مع Premium.</p>
+  <div class="contList">
+    <button class="contBtn active" data-region="عالمي" onclick="selectContinent(this,'عالمي',false)"><span>عالمي</span><span>✓</span></button>
+    <button class="contBtn" onclick="promptRegionLock('أمريكا')"><span>أمريكا</span><span class="premTag">🔒 Premium</span></button>
+    <button class="contBtn" onclick="promptRegionLock('أوروبا')"><span>أوروبا</span><span class="premTag">🔒 Premium</span></button>
+    <button class="contBtn" data-region="آسيا" onclick="selectContinent(this,'آسيا',false)"><span>آسيا</span><span></span></button>
+    <button class="contBtn" onclick="promptRegionLock('أفريقيا')"><span>أفريقيا</span><span class="premTag">🔒 Premium</span></button>
+    <button class="contBtn" onclick="promptRegionLock('أستراليا')"><span>أستراليا</span><span class="premTag">🔒 Premium</span></button>
+  </div>
+</div>
+
+<!-- Region Lock Prompt (Screenshot 21) -->
+<div class="sheet" id="regionLockSheet">
+  <div class="sheetGrip"></div>
+  <div class="sheetHead"><h2>Premium</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
+  <div style="font-weight:900;font-size:17px;margin-bottom:6px">💎 غرفة Premium: <span id="lockedRegionName">أمريكا</span></div>
+  <p class="muted">الدردشة المجانية متاحة في «عالمي» أو قارتك. يفتح Premium كل القارات والمناطق.</p>
+  <button class="ctaYellow" onclick="openSheet('accountSheet')">عرض Premium</button>
+</div>
+
+<!-- Account, Premium & Profile (Screenshots 22 & 23) -->
+<div class="sheet" id="accountSheet">
+  <div class="sheetGrip"></div>
+  <div class="sheetHead"><h2>الحساب</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
+
+  <div class="premCard">
+    <div style="font-weight:900;font-size:19px">💎 احصل على Premium</div>
+    <div class="muted" style="margin-bottom:8px">كل الغرف، أصدقاء أكثر، وبدون انتظار للتخطي.</div>
+    <div class="premRow"><span>🌐 <strong>أي غرفة</strong></span><span class="muted">المجاني: عالمي وقارتك</span></div>
+    <div class="premRow"><span>👥 <strong>100 صديق</strong></span><span class="muted">المجاني: 5</span></div>
+    <div class="premRow"><span>⏭ <strong>تخطي في أي وقت</strong></span><span class="muted">المجاني: بعد 5 ثوانٍ</span></div>
+    <div class="premRow"><span>🏷 <strong>لقب مخصص</strong></span><span class="muted">المجاني: غريب</span></div>
+    <div class="premRow"><span>💎 <strong>شارة Premium</strong></span><span class="muted">اختيارية</span></div>
+
+    <div class="trialBox" onclick="selectPlan('monthly')">
+      <div><div style="font-weight:900">3 أيام مجاناً</div><div class="muted">ثم 5.99 USD شهرياً</div></div>
+      <span style="width:20px;height:20px;border-radius:50%;border:6px solid var(--prem-accent)"></span>
+    </div>
+
+    <div class="plansGrid">
+      <div class="planCard" data-plan="yearly" onclick="selectPlan('yearly')">
+        <span class="bestBadge">الأوفر</span>
+        <div style="font-weight:800">سنوي</div>
+        <div style="font-weight:900;margin-top:4px">19.99 USD</div>
+        <div class="muted">1.67 / شهر</div>
+      </div>
+      <div class="planCard selected" data-plan="monthly" onclick="selectPlan('monthly')">
+        <div style="font-weight:800">شهري</div>
+        <div style="font-weight:900;margin-top:4px">5.99 USD</div>
+        <div class="muted">/ شهر</div>
+      </div>
+      <div class="planCard" data-plan="weekly" onclick="selectPlan('weekly')">
+        <div style="font-weight:800">أسبوعي</div>
+        <div style="font-weight:900;margin-top:4px">2.99 USD</div>
+        <div class="muted">/ أسبوع</div>
+      </div>
+    </div>
+
+    <button class="ctaYellow" onclick="openCheckout()">بدء الفترة التجريبية المجانية</button>
+  </div>
+
+  <h3 style="margin:18px 0 8px">الملف الشخصي</h3>
+  <div class="settingRow">
+    <input id="customNick" class="field" style="margin:0" maxlength="20" placeholder="اللقب (من 3 إلى 20 حرفاً)">
+    <button class="btn primary" onclick="saveNick()">حفظ</button>
+  </div>
+  <div class="settingRow">
+    <div><strong>إظهار شارة Premium</strong><div class="muted" id="premBadgeState">متاحة مع Premium</div></div>
+    <input type="checkbox" id="premBadgeToggle" disabled>
+  </div>
+  <div class="dangerPair">
+    <button class="dangerBtn" onclick="alert('تم تسجيل الخروج محلياً')">تسجيل الخروج</button>
+    <button class="dangerBtn" style="color:#c93b3b" onclick="localStorage.clear();location.reload()">حذف الحساب</button>
+  </div>
+</div>
+
+<!-- Checkout Modal (Screenshot 24 style) -->
+<div class="sheet" id="checkoutSheet">
+  <div class="sheetGrip"></div>
+  <div class="sheetHead"><h2>اشتراك MEETORA Premium</h2><button class="closeX" onclick="openSheet('accountSheet')">✕</button></div>
+  <div style="text-align:center">
+    <div id="checkoutPrice" style="font-size:28px;font-weight:900">5.99 USD</div>
+    <div class="muted" id="checkoutSub">تجربة 3 أيام مجاناً · إلغاء في أي وقت</div>
+  </div>
+  <div class="currencyRow">
+    <button class="currBtn active" id="currUSD" onclick="setCurrency('USD')">USD 🇺🇸</button>
+    <button class="currBtn" id="currSAR" onclick="setCurrency('SAR')">SAR 🇸🇦</button>
+  </div>
+  <div class="payBox">
+    <button class="applePayBtn" onclick="completeCheckout('Apple Pay')"> Pay</button>
+    <input id="payEmail" class="field" placeholder="البريد الإلكتروني (you@example.com)">
+    <input id="payCard" class="field" placeholder="رقم البطاقة (اختباري)">
+    <button class="ctaYellow" onclick="completeCheckout('البطاقة')">تأكيد الاشتراك</button>
+  </div>
+</div>
+
+<!-- More / Interests / Rooms / Settings -->
 <div class="sheet" id="moreSheet">
   <div class="sheetGrip"></div>
   <div class="sheetHead"><h2>خيارات الدردشة</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
-  <div class="muted" style="font-weight:800;margin-bottom:8px">المنطقة</div>
-  <div class="regionBox">
-    <div class="regionGrid">
-      <button class="regionPill regionFull active" data-region="global" onclick="selectRegion(this,'عالمي')">
-        <span>🌐 عالمي</span><strong id="regionOnlineCount">0</strong>
-      </button>
-      <button class="regionPill" onclick="notifyPremiumRegion('أمريكا')"><span>📍 أمريكا</span><span class="premTag">🔒 Premium</span></button>
-      <button class="regionPill" onclick="notifyPremiumRegion('أوروبا')"><span>📍 أوروبا</span><span class="premTag">🔒 Premium</span></button>
-      <button class="regionPill regionFull" style="justify-content:space-between" onclick="notifyPremiumRegion('أفريقيا')"><span>📍 أفريقيا</span><span class="premTag">🔒 Premium</span></button>
-      <button class="regionPill regionFull" style="justify-content:space-between" onclick="notifyPremiumRegion('أستراليا')"><span>📍 أستراليا</span><span class="premTag">🔒 Premium</span></button>
-    </div>
+  <div class="settingRow" style="cursor:pointer" onclick="openSheet('continentsSheet')"><strong>المنطقة</strong><span id="moreRegionText">عالمي ‹</span></div>
+  <div class="settingRow" style="cursor:pointer" onclick="openSheet('interestsSheet')"><strong>الاهتمامات</strong><span id="selectedInterestsSummary">أي شخص ‹</span></div>
+  <div class="dangerPair">
+    <button class="dangerBtn" onclick="alert('تم إرسال البلاغ.')">🚩 إبلاغ</button>
+    <button class="dangerBtn" style="color:#c93b3b" onclick="closeAllSheets();endMatch('تم حظر الطرف.')">🚫 حظر</button>
   </div>
-  <div class="settingRow" style="cursor:pointer" onclick="openSheet('interestsSheet')">
-    <div style="display:flex;align-items:center;gap:10px">
-      <span style="font-size:20px">🎛️</span>
-      <div><div style="font-weight:800">الاهتمامات</div><div class="muted" id="selectedInterestsSummary">أي شخص</div></div>
-    </div>
-    <span style="font-size:18px;color:var(--muted)">‹</span>
-  </div>
-  <div class="actionPair">
-    <button class="actionPill" onclick="reportPeer()"><span>🚩</span><span>إبلاغ</span></button>
-    <button class="actionPill block" onclick="blockPeer()"><span>🚫</span><span>حظر</span></button>
-  </div>
-  <div class="status" id="moreStatus" style="text-align:center;margin-top:8px"></div>
 </div>
 
 <div class="sheet" id="interestsSheet">
   <div class="sheetGrip"></div>
-  <div class="sheetHead"><h2>الاهتمامات</h2><button class="closeX" onclick="openSheet('moreSheet')">✕</button></div>
-  <p class="muted">اختر 5 اهتمامات كحد أقصى للمطابقة مع من يشاركك نفس الاهتمام.</p>
+  <div class="sheetHead"><h2>الاهتمامات</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
+  <p class="muted">اختر 5 اهتمامات كحد أقصى.</p>
   <div class="interestsGrid" id="interestsGrid"></div>
-  <div class="muted" id="interestsHint" style="text-align:center;font-weight:700">لم تختر اهتمامات: ستقابل أي شخص.</div>
-  <div class="sheetFooterRow">
-    <button class="btn primary" style="padding:12px 28px" onclick="saveInterests()">تم</button>
-    <button class="btn secondary" style="padding:12px 22px" onclick="clearInterests()">أي شخص</button>
+  <div style="display:flex;gap:8px;margin-top:10px">
+    <button class="btn primary" style="flex:1" onclick="saveInterests()">تم</button>
+    <button class="btn secondary" onclick="selectedInterests=[];saveInterests()">أي شخص</button>
   </div>
 </div>
 
 <div class="sheet" id="roomsSheet">
   <div class="sheetGrip"></div>
   <div class="sheetHead"><h2>الغرف الخاصة</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
-  <input id="nickname" class="field" maxlength="24" placeholder="اسم العرض">
-  <button class="btn primary" style="width:100%;margin-bottom:10px" onclick="createRoom()">إنشاء غرفة خاصة</button>
-  <input id="roomcode" class="field" maxlength="8" placeholder="رمز الدعوة للدخول">
+  <input id="nickname" class="field" placeholder="اسم العرض">
+  <button class="btn primary" style="width:100%;margin-bottom:8px" onclick="createRoom()">إنشاء غرفة خاصة</button>
+  <input id="roomcode" class="field" placeholder="رمز الدعوة">
   <button class="btn secondary" style="width:100%" onclick="joinRoom()">دخول الغرفة</button>
 </div>
 
 <div class="sheet" id="settingsSheet">
   <div class="sheetGrip"></div>
   <div class="sheetHead"><h2>الإعدادات</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
-  <div class="settingRow" style="cursor:pointer" onclick="openSheet('accountSheet')">
-    <div><div style="font-weight:800">الحساب</div><div class="muted">احفظ أصدقاءك وجواز سفرك</div></div>
-    <span style="font-size:18px;color:var(--muted)">‹</span>
-  </div>
-  <div class="muted" style="font-weight:700;margin:12px 4px 8px">المظهر</div>
-  <div class="segToggle">
-    <button id="themeLightBtn" class="active" onclick="setTheme(false)">☀️ فاتح</button>
-    <button id="themeDarkBtn" onclick="setTheme(true)">🌙 داكن</button>
-  </div>
-</div>
-
-<div class="sheet" id="accountSheet">
-  <div class="sheetGrip"></div>
-  <div class="sheetHead"><h2>الحساب</h2><button class="closeX" onclick="closeAllSheets()">✕</button></div>
-  <button class="authBtn" onclick="alert('اربط مزود Google من لوحة Supabase Auth')">تسجيل الدخول عبر Google</button>
-  <button class="authBtn" onclick="alert('اربط تسجيل الدخول بالمحفظة أو البريد')">تسجيل الدخول عبر Phantom</button>
-  <div class="premCard">
-    <div class="premHead"><span>💎</span><span>احصل على بريميوم</span></div>
-    <div class="premRow"><span>🌐 <strong>أي غرفة</strong></span><span class="muted">المجاني: العالمية</span></div>
-    <div class="premRow"><span>👥 <strong>100 صديق</strong></span><span class="muted">المجاني: 5 أصدقاء</span></div>
-    <div class="premPlanBox">
-      <div><div style="font-weight:900;font-size:15px">3 أيام مجاناً</div><div class="muted">ثم 5.99 دولار شهرياً</div></div>
-      <span style="width:20px;height:20px;border-radius:50%;border:6px solid var(--prem-accent);display:inline-block"></span>
-    </div>
-  </div>
+  <div class="settingRow"><strong>المظهر</strong><div style="display:flex;gap:6px"><button class="btn primary" onclick="setTheme(false)">فاتح</button><button class="btn secondary" onclick="setTheme(true)">داكن</button></div></div>
+  <div class="settingRow" style="cursor:pointer" onclick="showLanding()"><strong>العودة للصفحة المبدئية</strong><span>‹</span></div>
 </div>
 
 <script>
+const STRIPE_CHECKOUT_URL=''; // ضع رابط Stripe Checkout هنا عند الربط الفعلي
 const $=id=>document.getElementById(id);
-let sb=null,user=null,lobbyChannel=null,matchChannel=null;
-let matchedPeer=null,currentMatchId=null,matchEnded=false,blockedPeers=new Set();
+let sb=null,user=null,lobbyChannel=null,matchChannel=null,matchedPeer=null,matchEnded=false,blockedPeers=new Set();
 let currentRoom=null,roomChannel=null,inviteCode='';
+let selectedPlan='monthly',selectedCurrency='USD',isPremium=localStorage.getItem('meetora_premium')==='1';
+const PLAN_USD={weekly:2.99,monthly:5.99,yearly:19.99};
 
 const stats=JSON.parse(localStorage.getItem('meetora_stats')||'{"chats":0,"sent":0,"recv":0}');
 function updateStatsUI(){
@@ -591,29 +488,76 @@ function updateStatsUI(){
   $('stSent').textContent=stats.sent;$('stRecv').textContent=stats.recv;
   localStorage.setItem('meetora_stats',JSON.stringify(stats));
 }
+function syncPremiumUI(){
+  $('accountPillLabel').textContent=isPremium?'Premium 💎':'الحساب';
+  $('premBadgeToggle').disabled=!isPremium;
+  $('premBadgeState').textContent=isPremium?'مفعّلة':'متاحة مع Premium';
+}
 
-function setTheme(dark){
-  document.body.classList.toggle('darkMode',dark);
-  $('themeLightBtn').classList.toggle('active',!dark);$('themeDarkBtn').classList.toggle('active',dark);
+function setTheme(dark){document.body.classList.toggle('darkMode',dark)}
+function openSheet(id){closeAllSheets();$('sheetShade').classList.add('open');$(id).classList.add('open')}
+function closeAllSheets(){$('sheetShade').classList.remove('open');['continentsSheet','regionLockSheet','accountSheet','checkoutSheet','moreSheet','interestsSheet','roomsSheet','settingsSheet'].forEach(x=>$(x).classList.remove('open'))}
+function show(id){
+  ['setup','auth','lobby','room'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+  const inMatch=id==='lobby' && !$('mainPage').classList.contains('hidden');
+  $('appShell').classList.toggle('chatLock',inMatch || id==='room');
+  $('bottomNav').classList.toggle('hidden',!(id==='lobby' && $('landingPage').classList.contains('hidden')));
+}
+function showLanding(){
+  closeAllSheets();
+  $('landingPage').classList.remove('hidden');
+  ['mainPage','profilePage','friendsPage'].forEach(x=>$(x).classList.add('hidden'));
+  show('lobby');
+}
+function enterChatMatch(){
+  $('landingPage').classList.add('hidden');
+  switchPage('mainPage');
+  findNextMatch();
 }
 function switchPage(id){
+  $('landingPage').classList.add('hidden');
   ['mainPage','profilePage','friendsPage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
   ['navChat','navProfile','navFriends'].forEach(x=>$(x).classList.remove('active'));
   const map={mainPage:'navChat',profilePage:'navProfile',friendsPage:'navFriends'};$(map[id]).classList.add('active');
+  show('lobby');
 }
-function switchPassportTab(tab){
-  $('tabFlags').classList.toggle('active',tab==='flags');$('tabStats').classList.toggle('active',tab==='stats');
-  $('passportFlagsContent').classList.toggle('hidden',tab!=='flags');$('passportStatsContent').classList.toggle('hidden',tab!=='stats');
+function switchPassportTab(t){$('tabFlags').classList.toggle('active',t==='flags');$('tabStats').classList.toggle('active',t==='stats');$('passportFlagsContent').classList.toggle('hidden',t!=='flags');$('passportStatsContent').classList.toggle('hidden',t!=='stats')}
+
+/* Continents & Plans */
+function selectContinent(btn,label){
+  document.querySelectorAll('.contBtn[data-region]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  $('landingRegionLabel').textContent=label;$('moreRegionText').textContent=label+' ‹';
+  closeAllSheets();
 }
-function openSheet(id){closeAllSheets();$('sheetShade').classList.add('open');$(id).classList.add('open')}
-function closeAllSheets(){
-  $('sheetShade').classList.remove('open');
-  ['settingsSheet','accountSheet','moreSheet','interestsSheet','roomsSheet'].forEach(id=>$(id).classList.remove('open'));
+function promptRegionLock(name){
+  if(isPremium){$('landingRegionLabel').textContent=name;$('moreRegionText').textContent=name+' ‹';closeAllSheets();return}
+  $('lockedRegionName').textContent=name;openSheet('regionLockSheet');
 }
-function show(id){
-  ['setup','auth','lobby','room'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
-  $('bottomNav').classList.toggle('hidden',id!=='lobby');
-  if(id==='lobby')switchPage('mainPage');
+function selectPlan(p){
+  selectedPlan=p;
+  document.querySelectorAll('.planCard').forEach(c=>c.classList.toggle('selected',c.dataset.plan===p));
+}
+function setCurrency(cur){
+  selectedCurrency=cur;
+  $('currUSD').classList.toggle('active',cur==='USD');
+  $('currSAR').classList.toggle('active',cur==='SAR');
+  const usd=PLAN_USD[selectedPlan];
+  $('checkoutPrice').textContent=cur==='USD'?`${usd} USD`:`${(usd*3.903).toFixed(2)} SAR`;
+}
+function openCheckout(){
+  if(STRIPE_CHECKOUT_URL){window.open(STRIPE_CHECKOUT_URL,'_blank');return}
+  setCurrency(selectedCurrency);openSheet('checkoutSheet');
+}
+function completeCheckout(method){
+  isPremium=true;localStorage.setItem('meetora_premium','1');syncPremiumUI();
+  alert(`تم تفعيل اشتراك Premium عبر ${method} (تجريبي).`);
+  closeAllSheets();
+}
+function saveNick(){
+  const v=$('customNick').value.trim();
+  if(v.length<3)return alert('اللقب يجب أن يكون 3 أحرف على الأقل.');
+  localStorage.setItem('meetora_nick',v);alert('تم حفظ اللقب.');
 }
 
 /* Interests */
@@ -629,215 +573,122 @@ function renderInterestsGrid(){
   INTEREST_OPTIONS.forEach(item=>{
     const active=selectedInterests.includes(item.id);
     const b=document.createElement('button');b.type='button';b.className='interestCard'+(active?' selected':'');
-    b.innerHTML=`<span style="font-size:24px">${item.icon}</span><span>${item.label}</span>`;
+    b.innerHTML=`<span style="font-size:22px">${item.icon}</span><span>${item.label}</span>`;
     b.onclick=()=>{
       if(active)selectedInterests=selectedInterests.filter(x=>x!==item.id);
-      else{if(selectedInterests.length>=5){$('interestsHint').textContent='الحد الأقصى 5 اهتمامات.';return}selectedInterests.push(item.id)}
-      renderInterestsGrid();updateInterestsHint();
+      else if(selectedInterests.length<5)selectedInterests.push(item.id);
+      renderInterestsGrid();
     };
     g.append(b);
   });
 }
-function updateInterestsHint(){
-  if(!selectedInterests.length){$('interestsHint').textContent='لم تختر اهتمامات: ستقابل أي شخص.';return}
-  const names=INTEREST_OPTIONS.filter(x=>selectedInterests.includes(x.id)).map(x=>x.label);
-  $('interestsHint').textContent=`المختار (${names.length}/5): ${names.join('، ')}`;
-}
 function saveInterests(){
   localStorage.setItem('meetora_interests',JSON.stringify(selectedInterests));
   const names=INTEREST_OPTIONS.filter(x=>selectedInterests.includes(x.id)).map(x=>x.label);
-  $('selectedInterestsSummary').textContent=names.length?names.join('، '):'أي شخص';
-  openSheet('moreSheet');
+  const txt=names.length?names.join('، '):'أي شخص';
+  $('selectedInterestsSummary').textContent=txt+' ‹';$('landingInterestsLabel').textContent=names.length?`${names.length} اهتمامات`:'الاهتمامات';
+  closeAllSheets();
 }
-function clearInterests(){selectedInterests=[];saveInterests()}
-function selectRegion(btn,label){document.querySelectorAll('.regionPill[data-region]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');$('moreStatus').textContent=`المنطقة: ${label}`}
-function notifyPremiumRegion(name){$('moreStatus').textContent=`منطقة ${name} متاحة في بريميوم.`}
-function reportPeer(){$('moreStatus').textContent='تم إرسال البلاغ.'}
-function blockPeer(){if(matchedPeer)blockedPeers.add(matchedPeer.user_id);closeAllSheets();endMatch('تم حظر المستخدم وإنهاء الدردشة.')}
 
 /* Flags */
-const CONTINENTS=[
-  {name:'أفريقيا',total:54,sample:['🇪🇬','🇲🇦','🇩🇿','🇹🇳','🇳🇬','🇿🇦']},
-  {name:'الأمريكتان',total:35,sample:['🇺🇸','🇨🇦','🇲🇽','🇧🇷','🇦🇷']},
-  {name:'آسيا',total:46,sample:['🇸🇦','🇦🇪','🇰🇼','🇶🇦','🇯🇵','🇰🇷']}
-];
 function renderFlags(){
   const wrap=$('flagsContinentsContainer');wrap.innerHTML='';
-  CONTINENTS.forEach(c=>{
-    const h=document.createElement('div');h.className='continentTitle';h.textContent=`${c.name} 0 من ${c.total}`;
+  [['أفريقيا',54],['الأمريكتان',35],['آسيا',46]].forEach(([n,t])=>{
+    const h=document.createElement('div');h.style.fontWeight='800';h.style.margin='10px 0 6px';h.textContent=`${n} 0 من ${t}`;
     const g=document.createElement('div');g.className='flagsGrid';
-    for(let i=0;i<Math.min(c.total,16);i++){const d=document.createElement('div');d.className='flagTile';d.textContent=c.sample[i%c.sample.length];g.append(d)}
+    for(let i=0;i<16;i++){const d=document.createElement('div');d.className='flagTile';d.textContent='🏳️';g.append(d)}
     wrap.append(h,g);
   });
 }
 
-/* Real Random Matching via Supabase Realtime Presence + Broadcast */
-function appendSys(text){
-  const d=document.createElement('div');d.className='sysPill';d.textContent=text;
-  $('matchChat').append(d);$('matchChat').scrollTop=$('matchChat').scrollHeight;
-}
-function appendMatchMsg(text,isMe){
-  const d=document.createElement('div');d.className='msg'+(isMe?' me':'');d.textContent=text;
-  $('matchChat').append(d);$('matchChat').scrollTop=$('matchChat').scrollHeight;
-}
-function setMatchUIState(state){
-  const isActive=state==='active';
-  $('activeComposerBar').classList.toggle('hidden',!isActive);
-  $('nextFullBtn').classList.toggle('hidden',isActive);
-  $('chatFeedbackRow').classList.toggle('hidden',isActive);
-}
-function endMatch(reason){
-  matchEnded=true;
-  $('peerStatus').textContent='انتهت الدردشة ●';
-  appendSys(reason||'انتهت الدردشة.');
-  setMatchUIState('ended');
+/* Real Matching via Supabase Realtime */
+function appendSys(t){const d=document.createElement('div');d.className='sysPill';d.textContent=t;$('matchChat').append(d);$('matchChat').scrollTop=$('matchChat').scrollHeight}
+function appendMatchMsg(t,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;$('matchChat').append(d);$('matchChat').scrollTop=$('matchChat').scrollHeight}
+function endMatch(r){
+  matchEnded=true;$('peerStatus').textContent='انتهت الدردشة ●';appendSys(r||'انتهت الدردشة.');
+  $('activeComposerBar').classList.add('hidden');$('nextFullBtn').classList.remove('hidden');$('chatFeedbackRow').classList.remove('hidden');
   if(matchChannel){sb.removeChannel(matchChannel);matchChannel=null}
 }
 async function joinMatchChannel(matchId,peer){
-  currentMatchId=matchId;matchedPeer=peer;matchEnded=false;
-  stats.chats++;updateStatsUI();
-  $('peerFlag').textContent='🌐';
-  $('peerName').textContent='غريب متصل';
-  $('peerStatus').textContent='متصل الآن';
-  $('matchChat').innerHTML='';
+  matchedPeer=peer;matchEnded=false;stats.chats++;updateStatsUI();
+  $('peerName').textContent='غريب متصل';$('peerStatus').textContent='متصل الآن';$('matchChat').innerHTML='';
   appendSys('تم توصيلك بشخص متصل الآن! قل مرحباً.');
-  setMatchUIState('active');
+  $('activeComposerBar').classList.remove('hidden');$('nextFullBtn').classList.add('hidden');$('chatFeedbackRow').classList.add('hidden');
   if(matchChannel)await sb.removeChannel(matchChannel);
   matchChannel=sb.channel('match-'+matchId,{config:{broadcast:{self:false}}});
-  matchChannel
-    .on('broadcast',{event:'msg'},({payload})=>{
-      if(matchEnded)return;
-      appendMatchMsg(payload.text,false);
-      stats.recv++;updateStatsUI();
-    })
-    .on('broadcast',{event:'friend_req'},()=>{
-      appendSys('الطرف الآخر أرسل لك طلب إضافة صديق.');
-    })
-    .on('broadcast',{event:'skip'},()=>{
-      endMatch('غادر الطرف الآخر الدردشة.');
-    })
+  matchChannel.on('broadcast',{event:'msg'},({payload})=>{if(!matchEnded){appendMatchMsg(payload.text,false);stats.recv++;updateStatsUI()}})
+    .on('broadcast',{event:'friend_req'},()=>appendSys('الطرف الآخر أرسل لك طلب إضافة صديق.'))
+    .on('broadcast',{event:'skip'},()=>endMatch('غادر الطرف الآخر الدردشة.'))
     .subscribe();
 }
 async function findNextMatch(){
   if(!lobbyChannel||!user)return;
-  matchEnded=false;matchedPeer=null;currentMatchId=null;
-  $('peerFlag').textContent='🔎';$('peerName').textContent='جارٍ البحث عن شخص…';$('peerStatus').textContent='بانتظار مطابقة حقيقية';
-  $('matchChat').innerHTML='';appendSys('يبحث النظام عن مستخدم متصل الآن…');
-  setMatchUIState('active');
-  const state=lobbyChannel.presenceState();
-  const candidates=Object.keys(state).filter(id=>id!==user.id && !blockedPeers.has(id));
-  if(!candidates.length){appendSys('لا يوجد مستخدمون آخرون متصلون الآن. ابقَ هنا وسيتم ربطك تلقائياً.');return}
-  const targetId=candidates[Math.floor(Math.random()*candidates.length)];
-  const matchId=[user.id,targetId].sort().join('_')+'_'+Date.now();
-  await lobbyChannel.send({type:'broadcast',event:'invite',payload:{to:targetId,from:user.id,matchId}});
-  await joinMatchChannel(matchId,{user_id:targetId});
+  matchEnded=false;matchedPeer=null;$('peerName').textContent='جارٍ البحث عن شخص…';$('matchChat').innerHTML='';
+  appendSys('يبحث النظام عن مستخدم متصل الآن…');
+  $('activeComposerBar').classList.remove('hidden');$('nextFullBtn').classList.add('hidden');$('chatFeedbackRow').classList.add('hidden');
+  const ids=Object.keys(lobbyChannel.presenceState()).filter(id=>id!==user.id && !blockedPeers.has(id));
+  if(!ids.length){appendSys('لا يوجد مستخدمون آخرون متصلون الآن.');return}
+  const target=ids[Math.floor(Math.random()*ids.length)];
+  const matchId=[user.id,target].sort().join('_')+'_'+Date.now();
+  await lobbyChannel.send({type:'broadcast',event:'invite',payload:{to:target,from:user.id,matchId}});
+  await joinMatchChannel(matchId,{user_id:target});
 }
-async function skipMatch(){
-  if(matchChannel && !matchEnded){
-    await matchChannel.send({type:'broadcast',event:'skip',payload:{from:user.id}});
-  }
-  endMatch('لقد تخطيت الدردشة.');
-}
+async function skipMatch(){if(matchChannel&&!matchEnded)await matchChannel.send({type:'broadcast',event:'skip',payload:{from:user.id}});endMatch('لقد تخطيت الدردشة.')}
 async function sendMatchMessage(){
-  if(matchEnded||!matchChannel)return;
-  const v=$('matchMessage').value.trim();if(!v)return;
-  appendMatchMsg(v,true);$('matchMessage').value='';
-  stats.sent++;updateStatsUI();
+  if(matchEnded||!matchChannel)return;const v=$('matchMessage').value.trim();if(!v)return;
+  appendMatchMsg(v,true);$('matchMessage').value='';stats.sent++;updateStatsUI();
   await matchChannel.send({type:'broadcast',event:'msg',payload:{text:v,from:user.id}});
 }
-async function requestMatchFriend(){
-  if(matchEnded||!matchChannel)return;
-  appendSys('تم إرسال طلب الصداقة للطرف الآخر.');
-  await matchChannel.send({type:'broadcast',event:'friend_req',payload:{from:user.id}});
-}
-function rateChat(val){
-  $('thumbUp').classList.toggle('active',val==='up');$('thumbDown').classList.toggle('active',val==='down');
-}
+async function requestMatchFriend(){if(!matchEnded&&matchChannel){appendSys('تم إرسال طلب الصداقة.');await matchChannel.send({type:'broadcast',event:'friend_req',payload:{from:user.id}})}}
+function rateChat(v){$('thumbUp').classList.toggle('active',v==='up');$('thumbDown').classList.toggle('active',v==='down')}
 
 async function startPresence(){
   if(!sb||!user)return;
   lobbyChannel=sb.channel('meetora-lobby',{config:{presence:{key:user.id},broadcast:{self:false}}});
-  lobbyChannel
-    .on('presence',{event:'sync'},()=>{
-      const count=Object.keys(lobbyChannel.presenceState()).length;
-      const txt=`${count.toLocaleString('ar-SA')} متصل`;
-      $('onlineCounter').textContent=txt;
-      $('regionOnlineCount').textContent=count.toLocaleString('ar-SA');
-    })
-    .on('broadcast',{event:'invite'},async({payload})=>{
-      if(payload.to===user.id && !blockedPeers.has(payload.from)){
-        await joinMatchChannel(payload.matchId,{user_id:payload.from});
-      }
-    })
-    .subscribe(async status=>{
-      if(status==='SUBSCRIBED'){
-        await lobbyChannel.track({online_at:new Date().toISOString(),interests:selectedInterests});
-        findNextMatch();
-      }
-    });
+  lobbyChannel.on('presence',{event:'sync'},()=>{
+    const c=Object.keys(lobbyChannel.presenceState()).length;
+    $('onlineCounter').textContent=`${c.toLocaleString('ar-SA')} متصل`;
+  }).on('broadcast',{event:'invite'},async({payload})=>{
+    if(payload.to===user.id && !blockedPeers.has(payload.from)){
+      $('landingPage').classList.add('hidden');switchPage('mainPage');
+      await joinMatchChannel(payload.matchId,{user_id:payload.from});
+    }
+  }).subscribe(async s=>{if(s==='SUBSCRIBED'){await lobbyChannel.track({online_at:new Date().toISOString()})}});
 }
 
-/* Supabase Auth + Private Rooms */
 function connect(){
-  const url=$('supabaseUrl').value.trim(),key=$('supabaseKey').value.trim();
-  try{
-    if(!url||!key)throw Error('أدخل رابط المشروع والمفتاح العام.');
-    sb=window.supabase.createClient(url,key);
-    localStorage.setItem('meetora_url',url);localStorage.setItem('meetora_key',key);
-    boot();
-  }catch(e){$('setupStatus').textContent=e.message}
+  const u=$('supabaseUrl').value.trim(),k=$('supabaseKey').value.trim();
+  if(!u||!k)return $('setupStatus').textContent='أدخل الرابط والمفتاح.';
+  sb=window.supabase.createClient(u,k);localStorage.setItem('meetora_url',u);localStorage.setItem('meetora_key',k);boot();
 }
 let booting=false;
 async function boot(){
   if(booting)return;booting=true;
   try{
-    if(!sb){
-      const u=localStorage.getItem('meetora_url'),k=localStorage.getItem('meetora_key');
-      if(u&&k){$('supabaseUrl').value=u;$('supabaseKey').value=k;sb=window.supabase.createClient(u,k)}
-    }
+    if(!sb){const u=localStorage.getItem('meetora_url'),k=localStorage.getItem('meetora_key');if(u&&k){sb=window.supabase.createClient(u,k)}}
     if(!sb){show('setup');return}
     show('auth');
     let {data:{session},error}=await sb.auth.getSession();if(error)throw error;
     if(!session){const r=await sb.auth.signInAnonymously();session=r.data?.session;error=r.error;if(error)throw error}
-    user=session?.user||null;if(!user)throw Error('تعذر بدء جلسة الضيف.');
-    show('lobby');
-    await startPresence();
-  }catch(e){show('auth');$('authStatus').textContent='فشل الاتصال: '+(e.message||'حاول مجدداً')}
-  finally{booting=false}
+    user=session?.user||null;if(!user)throw Error('تعذر بدء الجلسة.');
+    showLanding();await startPresence();
+  }catch(e){show('auth');$('authStatus').textContent=e.message}finally{booting=false}
 }
-function nick(){return $('nickname').value.trim().slice(0,24)||'ضيف'}
-async function createRoom(){
-  const {data,error}=await sb.rpc('meetora_create_room',{p_nickname:nick()});
-  if(error)return alert(error.message);
-  const row=Array.isArray(data)?data[0]:data;closeAllSheets();await openRoom(row.room_id,row.room_code);
-}
-async function joinRoom(){
-  const c=$('roomcode').value.trim().toUpperCase();if(c.length<6)return alert('أدخل رمز الدعوة كاملاً.');
-  const {data,error}=await sb.rpc('meetora_join_room',{p_code:c,p_nickname:nick()});
-  if(error)return alert(error.message);
-  const row=Array.isArray(data)?data[0]:data;closeAllSheets();await openRoom(row.room_id,row.room_code);
-}
+function nick(){return localStorage.getItem('meetora_nick')||$('nickname').value.trim()||'ضيف'}
+async function createRoom(){const {data,error}=await sb.rpc('meetora_create_room',{p_nickname:nick()});if(error)return alert(error.message);const r=Array.isArray(data)?data[0]:data;closeAllSheets();await openRoom(r.room_id,r.room_code)}
+async function joinRoom(){const c=$('roomcode').value.trim().toUpperCase();const {data,error}=await sb.rpc('meetora_join_room',{p_code:c,p_nickname:nick()});if(error)return alert(error.message);const r=Array.isArray(data)?data[0]:data;closeAllSheets();await openRoom(r.room_id,r.room_code)}
 async function openRoom(id,code){
   currentRoom=id;inviteCode=code;$('roomInfo').textContent=code;show('room');$('chatlog').innerHTML='';
   if(roomChannel)await sb.removeChannel(roomChannel);
   const {data}=await sb.from('meetora_messages').select('id,nickname,body,created_at').eq('room_id',id).order('created_at',{ascending:true}).limit(100);
-  (data||[]).forEach(addRoomMsg);
-  roomChannel=sb.channel('meetora-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'meetora_messages',filter:'room_id=eq.'+id},p=>addRoomMsg(p.new)).subscribe(s=>$('roomStatus').textContent=s==='SUBSCRIBED'?'متصل':'جارٍ الاتصال…');
+  (data||[]).forEach(m=>{const d=document.createElement('div');d.className='msg'+((m.nickname||'')===nick()?' me':'');d.textContent=(m.nickname?m.nickname+': ':'')+m.body;$('chatlog').append(d)});
+  roomChannel=sb.channel('meetora-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'meetora_messages',filter:'room_id=eq.'+id},p=>{const d=document.createElement('div');d.className='msg'+((p.new.nickname||'')===nick()?' me':'');d.textContent=(p.new.nickname?p.new.nickname+': ':'')+p.new.body;$('chatlog').append(d)}).subscribe();
 }
-function addRoomMsg(m){
-  if(document.querySelector('[data-id="'+m.id+'"]'))return;
-  const d=document.createElement('div');d.className='msg'+((m.nickname||'')===nick()?' me':'');d.dataset.id=m.id;
-  d.textContent=(m.nickname?m.nickname+': ':'')+m.body;$('chatlog').append(d);$('chatlog').scrollTop=$('chatlog').scrollHeight;
-}
-async function sendMessage(){
-  const body=$('message').value.trim();if(!body||!currentRoom)return;
-  const {error}=await sb.from('meetora_messages').insert({room_id:currentRoom,nickname:nick(),body});
-  if(!error)$('message').value='';
-}
-async function copyCode(){try{await navigator.clipboard.writeText(inviteCode);$('roomStatus').textContent='تم نسخ الرمز.'}catch{$('roomStatus').textContent=inviteCode}}
-async function leaveRoom(){if(roomChannel)await sb.removeChannel(roomChannel);roomChannel=null;currentRoom=null;show('lobby')}
+async function sendMessage(){const body=$('message').value.trim();if(!body||!currentRoom)return;await sb.from('meetora_messages').insert({room_id:currentRoom,nickname:nick(),body});$('message').value=''}
+async function copyCode(){try{await navigator.clipboard.writeText(inviteCode)}catch{}}
+async function leaveRoom(){if(roomChannel)await sb.removeChannel(roomChannel);roomChannel=null;currentRoom=null;showLanding()}
 
-renderInterestsGrid();updateInterestsHint();renderFlags();updateStatsUI();boot();
+syncPremiumUI();renderInterestsGrid();renderFlags();updateStatsUI();boot();
 </script>
 </body>
 </html>
