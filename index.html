@@ -10,32 +10,40 @@
 </style>
 </head>
 <body><main class="wrap">
-<header class="top"><div class="brand">MEET<span>ORA</span></div><div class="tag">PRIVATE ROOMS · INVITE ONLY</div></header>
+<header class="top"><div class="brand">MEET<span>ORA</span></div><div class="row"><button class="btn secondary" id="langToggle" onclick="toggleLanguage()">العربية</button><div class="tag" data-i18n="tag">PRIVATE ROOMS · INVITE ONLY</div></div></header>
 <section id="setup" class="card">
-<h2>Connect MEETORA</h2><p class="muted">Add your Supabase project URL and public anon key in the two settings below. Never paste a service-role key here.</p>
-<input id="supabaseUrl" class="field" placeholder="Supabase Project URL (https://….supabase.co)">
-<input id="supabaseKey" class="field" placeholder="Supabase anon / publishable key">
-<button class="btn primary" onclick="connect()">Connect</button><div id="setupStatus" class="status"></div>
+<h2 data-i18n="connect">Connect MEETORA</h2><p class="muted" data-i18n="connectHelp">Add your Supabase project URL and public anon key in the two settings below. Never paste a service-role key here.</p>
+<input id="supabaseUrl" class="field" placeholder="Supabase Project URL (https://….supabase.co)" data-i18n-placeholder="url">
+<input id="supabaseKey" class="field" placeholder="Supabase anon / publishable key" data-i18n-placeholder="key">
+<button class="btn primary" onclick="connect()" data-i18n="connectBtn">Connect</button><div id="setupStatus" class="status"></div>
 </section>
 <section id="auth" class="card hidden">
-<h2>Starting a guest session…</h2><p class="muted">MEETORA creates a temporary guest identity automatically. No email or password needed.</p><div id="authStatus" class="status"></div>
+<h2 data-i18n="guestTitle">Starting a guest session…</h2><p class="muted" data-i18n="guestHelp">MEETORA creates a temporary guest identity automatically. No email or password needed.</p><div id="authStatus" class="status"></div>
 </section>
 <section id="lobby" class="hidden">
-<div class="hero"><div class="eyebrow">MEET · CONNECT · DISCOVER</div><h1>Good conversations<br><span class="grad">start with a hello.</span></h1><p>Create a private room and invite people you already know. There is no public random matching.</p></div>
+<div class="hero"><div class="eyebrow" data-i18n="eyebrow">MEET · CONNECT · DISCOVER</div><h1><span data-i18n="headline1">Good conversations</span><br><span class="grad" data-i18n="headline2">start with a hello.</span></h1><p data-i18n="intro">Create a private room and invite people you already know. There is no public random matching.</p></div>
 <div class="grid">
-<div class="card"><h2>Create a room</h2><p class="muted">A private invite code will be generated for you.</p><input id="nickname" class="field" maxlength="24" placeholder="Your display name"><button class="btn primary" onclick="createRoom()">Create private room</button></div>
-<div class="card"><h2>Join a room</h2><p class="muted">Enter a code shared directly by someone you know.</p><input id="roomcode" class="field" maxlength="8" placeholder="Invite code"><button class="btn secondary" onclick="joinRoom()">Join private room</button></div>
-</div><div class="notice">Safety first: only invite people you know. Do not share your school, address, phone number, passwords, or private photos. You can leave a room at any time.</div>
+<div class="card"><h2 data-i18n="createTitle">Create a room</h2><p class="muted" data-i18n="createHelp">A private invite code will be generated for you.</p><input id="nickname" class="field" maxlength="24" placeholder="Your display name" data-i18n-placeholder="nickname"><button class="btn primary" onclick="createRoom()" data-i18n="createBtn">Create private room</button></div>
+<div class="card"><h2 data-i18n="joinTitle">Join a room</h2><p class="muted" data-i18n="joinHelp">Enter a code shared directly by someone you know.</p><input id="roomcode" class="field" maxlength="8" placeholder="Invite code" data-i18n-placeholder="inviteCode"><button class="btn secondary" onclick="joinRoom()" data-i18n="joinBtn">Join private room</button></div>
+</div><div class="notice" data-i18n="safety">Safety first: only invite people you know. Do not share your school, address, phone number, passwords, or private photos. You can leave a room at any time.</div>
 </section>
 <section id="room" class="hidden">
-<div class="roomhead"><div><div class="brand">MEET<span>ORA</span></div><div class="muted" id="roomInfo"></div></div><div class="row"><button class="btn secondary" onclick="copyCode()">Copy invite code</button><button class="btn secondary" onclick="leaveRoom()">Leave</button></div></div>
-<div class="card" style="margin-top:16px"><h2>Room chat</h2><div class="status" id="roomStatus"></div><div id="chatlog" class="chatlog"></div><div class="chatrow"><input id="message" class="field" maxlength="1000" placeholder="Write a message…" onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn primary" onclick="sendMessage()">Send</button></div></div>
-<div class="notice">Voice and video are not enabled in this build. They need a WebRTC signaling flow and additional abuse/privacy controls before launch.</div>
+<div class="roomhead"><div><div class="brand">MEET<span>ORA</span></div><div class="muted" id="roomInfo"></div></div><div class="row"><button class="btn secondary" onclick="copyCode()" data-i18n="copy">Copy invite code</button><button class="btn secondary" onclick="leaveRoom()" data-i18n="leave">Leave</button></div></div>
+<div class="card" style="margin-top:16px"><h2 data-i18n="chat">Room chat</h2><div class="status" id="roomStatus"></div><div id="chatlog" class="chatlog"></div><div class="chatrow"><input id="message" class="field" maxlength="1000" placeholder="Write a message…" data-i18n-placeholder="message" onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn primary" onclick="sendMessage()" data-i18n="send">Send</button></div></div>
+<div class="notice" data-i18n="mediaNotice">Voice and video are not enabled in this build. They need a WebRTC signaling flow and additional abuse/privacy controls before launch.</div>
 </section>
-<div class="foot">MEETORA · Private invite-only rooms · Prototype</div>
+<div class="foot" data-i18n="footer">MEETORA · Private invite-only rooms · Prototype</div>
 </main>
 <script>
 let sb=null,user=null,currentRoom=null,channel=null,inviteCode='';
+let currentLang='en';
+const translations={
+en:{tag:'PRIVATE ROOMS · INVITE ONLY',connect:'Connect MEETORA',connectHelp:'Add your Supabase project URL and public anon key in the two settings below. Never paste a service-role key here.',url:'Supabase Project URL (https://….supabase.co)',key:'Supabase anon / publishable key',connectBtn:'Connect',guestTitle:'Starting a guest session…',guestHelp:'MEETORA creates a temporary guest identity automatically. No email or password needed.',eyebrow:'MEET · CONNECT · DISCOVER',headline1:'Good conversations',headline2:'start with a hello.',intro:'Create a private room and invite people you already know. There is no public random matching.',createTitle:'Create a room',createHelp:'A private invite code will be generated for you.',nickname:'Your display name',createBtn:'Create private room',joinTitle:'Join a room',joinHelp:'Enter a code shared directly by someone you know.',inviteCode:'Invite code',joinBtn:'Join private room',safety:'Safety first: only invite people you know. Do not share your school, address, phone number, passwords, or private photos. You can leave a room at any time.',copy:'Copy invite code',leave:'Leave',chat:'Room chat',message:'Write a message…',send:'Send',mediaNotice:'Voice and video are not enabled in this build. They need additional privacy and safety controls before launch.',footer:'MEETORA · Private invite-only rooms · Prototype'},
+ar:{tag:'غرف خاصة · بالدعوة فقط',connect:'الاتصال بـ MEETORA',connectHelp:'أدخل رابط مشروع Supabase والمفتاح العام. لا تضع مفتاح service-role هنا.',url:'رابط مشروع Supabase',key:'مفتاح anon / publishable العام',connectBtn:'اتصال',guestTitle:'جارٍ بدء جلسة الضيف…',guestHelp:'ينشئ MEETORA هوية ضيف مؤقتة تلقائياً، دون بريد أو كلمة مرور.',eyebrow:'تواصل · تعارف · اكتشف',headline1:'المحادثات الجميلة',headline2:'تبدأ بكلمة مرحباً.',intro:'أنشئ غرفة خاصة وادعُ أشخاصاً تعرفهم. لا توجد مطابقة عشوائية عامة.',createTitle:'إنشاء غرفة',createHelp:'سيتم إنشاء رمز دعوة خاص بك.',nickname:'اسم العرض',createBtn:'إنشاء غرفة خاصة',joinTitle:'دخول غرفة',joinHelp:'أدخل الرمز الذي شاركه معك شخص تعرفه.',inviteCode:'رمز الدعوة',joinBtn:'دخول الغرفة',safety:'السلامة أولاً: ادعُ أشخاصاً تعرفهم فقط. لا تشارك مدرستك أو عنوانك أو رقم هاتفك أو كلمات المرور أو الصور الخاصة. يمكنك مغادرة الغرفة في أي وقت.',copy:'نسخ رمز الدعوة',leave:'مغادرة',chat:'محادثة الغرفة',message:'اكتب رسالة…',send:'إرسال',mediaNotice:'الصوت والفيديو غير متاحين في هذه النسخة. يلزم إعداد ضوابط إضافية للخصوصية والسلامة قبل إطلاقهما.',footer:'MEETORA · غرف خاصة بالدعوة · نسخة تجريبية'}
+};
+function applyLanguage(){const t=translations[currentLang];document.documentElement.lang=currentLang;document.document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const k=el.dataset.i18nPlaceholder;if(t[k])el.placeholder=t[k]});$('langToggle').textContent=currentLang==='en'?'العربية':'English'}
+function toggleLanguage(){currentLang=currentLang==='en'?'ar':'en';applyLanguage()}
+
 const $=id=>document.getElementById(id);
 function show(id){['setup','auth','lobby','room'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
 function connect(){const url=$('supabaseUrl').value.trim(),key=$('supabaseKey').value.trim();try{if(!url||!key)throw Error('Enter both Supabase settings.');sb=window.supabase.createClient(url,key);localStorage.setItem('meetora_url',url);localStorage.setItem('meetora_key',key);$('setupStatus').textContent='Connected to Supabase.';boot()}catch(e){$('setupStatus').textContent=e.message}}
